@@ -8,11 +8,13 @@ Install [Git LFS](https://git-lfs.com/) before cloning. A normal source ZIP or a
 
 ```sh
 git lfs install
-git clone https://github.com/yongennn/Solar-Energy-Prediction-FYP.git
+git clone -c core.longpaths=true -c core.autocrlf=false https://github.com/yongennn/Solar-Energy-Prediction-FYP.git
 cd Solar-Energy-Prediction-FYP
 git lfs pull
 git lfs fsck
 ```
+
+The clone options preserve file line endings and support long Windows paths without changing global Git settings. A short destination path is also recommended on Windows.
 
 Keep this repository structure intact. The dashboard depends on the four pipeline modules at the repository root and the relative paths in `outputs/`.
 
