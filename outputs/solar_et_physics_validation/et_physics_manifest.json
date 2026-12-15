@@ -1,0 +1,114 @@
+{
+  "study": "Hinata Solar Extra Trees + Physics-Guided CatBoost vs RF",
+  "literature_RF": "https://doi.org/10.1016/j.energy.2023.127807",
+  "experiment_type": "local algorithm adaptation on author dataset (not reproduction of published RF scores)",
+  "data_source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_bytes": 36216336,
+  "source_mtime_ns": 1794223486553990600,
+  "target": "pvgis_reference_w_per_kwp (simulated PVGIS)",
+  "feature_names": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "hybrid_additional_derived_feature": "physics_estimate_w_per_kwp",
+  "seen_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru",
+    "ipoh",
+    "melaka",
+    "alor_setar"
+  ],
+  "excluded_unseen_sites": [
+    "kuantan",
+    "kota_bharu"
+  ],
+  "validation": "2005-2020 other-five-site training; 2021 three predeclared held-out sites",
+  "evaluation": "2005-2021 other-five-site training; 2022 six-site leave-one-location-out",
+  "pristine_2022_test": false,
+  "uses_2023_for_tuning": false,
+  "rf_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "rf_parameter_source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_spatial_lightgbm_validation\\spatial_lightgbm_manifest.json",
+  "et_grid": [
+    {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_leaf": 3,
+      "max_features": 0.8
+    },
+    {
+      "n_estimators": 140,
+      "max_depth": 22,
+      "min_samples_leaf": 2,
+      "max_features": 0.8
+    },
+    {
+      "n_estimators": 160,
+      "max_depth": null,
+      "min_samples_leaf": 4,
+      "max_features": 1.0
+    }
+  ],
+  "selected_et_params": {
+    "n_estimators": 100,
+    "max_depth": 18,
+    "min_samples_leaf": 3,
+    "max_features": 0.8
+  },
+  "catboost_trials_requested": 8,
+  "catboost_trials_completed": 8,
+  "physics_catboost_selected_params": {
+    "depth": 6,
+    "learning_rate": 0.09122809840940758,
+    "l2_leaf_reg": 1.780922450599687,
+    "random_strength": 1.0284688768272232,
+    "iterations": 348
+  },
+  "physics_coeff_lower_bounds": [
+    0.2,
+    -0.6,
+    -0.5
+  ],
+  "physics_coeff_upper_bounds": [
+    1.5,
+    0.0,
+    0.08
+  ],
+  "physical_formula": "G*a + G*(Tambient-25)/25*b + G*(G/1000)*c",
+  "calibration_rule": "Refit physics coefficients using training fold targets only, never test targets",
+  "tune_max_train_rows": 100000,
+  "eval_max_train_rows": null,
+  "selected_2021_score": 0.04918325123159615,
+  "seed": 42,
+  "runtime_software": {
+    "python": "3.12.2",
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0",
+    "catboost": "1.2.10",
+    "optuna": "5.0.0"
+  },
+  "limitations": [
+    "PVGIS target is simulated, not measured rooftop power",
+    "2022 has been inspected in previous rounds; results are exploratory, not pristine test",
+    "Physical formula is an approximation, not an engineering-grade PV energy simulator",
+    "Physics-guided model has additional physically derived features, all from the same input sources",
+    "Only six known and two excluded Malaysian locations; limited geographical generalisation",
+    "Annual complete-year R2 can be unstable for only six site-level observations",
+    "Six-fold leave-site-out models are not identical to one final model trained on all six seen sites"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": "ausgrid_household_qa_v2",
+  "created_at_local": "2026-11-22T13:36:38",
+  "original_raw_source_folder": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\Ausgrid_solar_home_data",
+  "previous_hourly_parquet": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\ausgrid\\ausgrid_hourly_with_quality.parquet",
+  "output_model_ready_parquet": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\ausgrid_qa_v2\\ausgrid_hourly_model_ready_v2.parquet",
+  "primary_target": "household_demand_kwh (hourly energy, GC + applicable complete CL)",
+  "row_quality_fix": "read keep_default_na=False; reject raw Row Quality 'NA' for GC/CL",
+  "cl_rule": "CL meter expected for each customer and July-June year if any CL readings exist in that year; require two complete CL intervals",
+  "gg_rule": "GG excluded from demand; GG-only quality flags do not invalidate demand",
+  "expected_hours_by_financial_year": {
+    "2010": 8760,
+    "2011": 8784,
+    "2012": 8760
+  },
+  "quality_counts": [
+    {
+      "source": "Solar home 2010-2011.csv",
+      "source_rows": 269735,
+      "quality_field_present": false,
+      "actual_or_blank": 269735,
+      "non_actual_rows": 0
+    },
+    {
+      "source": "Solar home 2011-2012.csv",
+      "source_rows": 270304,
+      "quality_field_present": true,
+      "actual_or_blank": 270204,
+      "non_actual_rows": 100
+    },
+    {
+      "source": "Solar home 2012-2013.csv",
+      "source_rows": 268557,
+      "quality_field_present": true,
+      "actual_or_blank": 268126,
+      "non_actual_rows": 431
+    }
+  ],
+  "total_flagged_source_rows": 531,
+  "hourly_audit": {
+    "hourly_keys": 7889256,
+    "hours_with_nonactual_gc": 8136,
+    "hours_with_nonactual_cl": 576,
+    "hours_with_nonactual_gg": 4032,
+    "missing_expected_cl_hours": 17760,
+    "partial_expected_cl_hours": 0,
+    "eligible_hours": 7863480,
+    "ineligible_hours": 25776
+  },
+  "eligible_households_all_3_years_95pct": 285,
+  "notes": [
+    "Previous candidate is superseded, not deleted",
+    "No model training/splitting has been performed",
+    "2010-2011 source lacks an explicit Row Quality column",
+    "Ausgrid annual data follows July–June financial years",
+    "Timestamps retain source local EST/EDT wall-clock labels; DST consistency not externally resolved",
+    "CL expected based on observation in each financial year: conservative completeness policy"
+  ]
+}

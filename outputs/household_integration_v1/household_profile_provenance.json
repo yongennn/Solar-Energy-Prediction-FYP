@@ -1,0 +1,10 @@
+{
+  "source_path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\ausgrid_qa_v2\\step06_next12_month_input\\next12_population_hourly_shape.csv",
+  "source_method": "original_06B_archived_population_shape",
+  "reference_source": "Ausgrid Australian households (NOT Malaysian measured demand)",
+  "training_customer_scope": "original 06B development households, 80% deterministic split seed 42",
+  "reference_time_window": "2010-07-01 through 2012-06-30 inclusive",
+  "forecast_test_leakage": "test households excluded from population profile construction",
+  "profile": "mean hourly kWh/month-kWh by weekday x hour (7*24 weights)",
+  "month_normalization": "each destination month weights normalized to sum 1"
+}

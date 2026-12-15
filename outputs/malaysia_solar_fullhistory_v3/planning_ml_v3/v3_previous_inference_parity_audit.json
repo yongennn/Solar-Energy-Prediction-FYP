@@ -1,0 +1,6 @@
+{
+  "status": "PASSED",
+  "compared_hours": 1332216,
+  "max_absolute_difference_w_per_kwp": 0.0,
+  "meaning": "Same V3 model + same historical weather reproduce same hourly outputs"
+}

@@ -1,0 +1,65 @@
+{
+  "model_name": "CatBoost V3 long-history south-facing GTI candidate",
+  "training_years": [
+    2005,
+    2022
+  ],
+  "validation_year": 2022,
+  "diagnostic_test_year": 2023,
+  "training_site_ids": [
+    "alor_setar",
+    "george_town",
+    "ipoh",
+    "johor_bahru",
+    "kuala_lumpur",
+    "melaka"
+  ],
+  "unseen_test_site_ids": [
+    "kota_bharu",
+    "kuantan"
+  ],
+  "feature_order": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "south_gti_open_meteo_azimuth": 180,
+  "v3_weather_model": "era5",
+  "pvgis_aspect": 0,
+  "pv_panel_tilt_degrees": 10.0,
+  "pv_system_loss_percent": 14.0,
+  "target": "PVGIS-ERA5 simulated 1kWp hourly P (W/kWp)",
+  "historical_weather": "Open-Meteo reanalysis; not issued weather forecast",
+  "parameters": {
+    "depth": 9,
+    "learning_rate": 0.04659842089430188,
+    "l2_leaf_reg": 5.7417340547042315,
+    "random_strength": 1.2435269913447151,
+    "iterations": 1465
+  },
+  "optuna_completed_trials": 35,
+  "validation_2022_metrics": {
+    "evaluation": "V3_2022_validation",
+    "hours": 52560,
+    "hourly_mae_w_per_kwp": 8.83611293294976,
+    "hourly_rmse_w_per_kwp": 18.978837499047383,
+    "hourly_r2": 0.9917042602773968,
+    "complete_months": 72,
+    "monthly_mae_kwh_per_kwp": 0.996390641124639,
+    "monthly_mean_bias_kwh_per_kwp": 0.24211039100875353,
+    "monthly_wape_pct": 0.9063192185443675,
+    "complete_years": 6,
+    "annual_mae_kwh_per_kwp": 5.175762280919078,
+    "annual_bias_kwh_per_kwp": 2.905324692105031
+  },
+  "source_v2_sha256": "498780a6cf114d40f485d426a7c5338d064bc960df79bc8a091ec4be0f3fb7f5",
+  "real_pv_measured_validation": false
+}

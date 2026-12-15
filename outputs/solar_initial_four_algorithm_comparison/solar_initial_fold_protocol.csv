@@ -1,0 +1,7 @@
+validation_year,heldout_site,train_rows,validation_rows,max_train_year
+2020,kuala_lumpur,90000,8784,2019
+2020,george_town,90000,8784,2019
+2020,ipoh,90000,8784,2019
+2021,kuala_lumpur,90000,8760,2020
+2021,george_town,90000,8760,2020
+2021,ipoh,90000,8760,2020

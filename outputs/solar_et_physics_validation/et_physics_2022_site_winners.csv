@@ -1,0 +1,7 @@
+site,model,MAE
+alor_setar,ExtraTrees_Spatial,10.26388515237169
+george_town,ExtraTrees_Spatial,9.482973361800013
+ipoh,ExtraTrees_Spatial,11.699133929805491
+johor_bahru,ExtraTrees_Spatial,10.464119129443073
+kuala_lumpur,RF_Spatial_Frozen,8.050308479339321
+melaka,ExtraTrees_Spatial,10.403575189791184

@@ -1,0 +1,60 @@
+{
+  "stage": "10ABC",
+  "mode": "historical",
+  "site_id": "kuala_lumpur",
+  "run_at_utc": "2026-11-24T07:35:28.841996+00:00",
+  "api": {
+    "request_url": "https://archive-api.open-meteo.com/v1/archive",
+    "params": {
+      "latitude": 3.139,
+      "longitude": 101.6869,
+      "timezone": "Asia/Kuala_Lumpur",
+      "hourly": "shortwave_radiation,global_tilted_irradiance,temperature_2m,cloud_cover,wind_speed_10m",
+      "tilt": 10.0,
+      "azimuth": 180.0,
+      "wind_speed_unit": "ms",
+      "temperature_unit": "celsius",
+      "start_date": "2023-01-01",
+      "end_date": "2023-12-31",
+      "models": "era5"
+    },
+    "retrieved_at_utc": "2026-11-24T07:35:20.296204+00:00",
+    "retrieval_type": "fresh_api",
+    "cache_path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\api_cache\\openmeteo_historical_c00a1728352c2350abf8.json",
+    "mode": "historical",
+    "returned_hourly_rows": 8760,
+    "time_start_local": "2023-01-01 00:00:00",
+    "time_end_local": "2023-12-31 23:00:00",
+    "api_hourly_units": {
+      "time": "iso8601",
+      "shortwave_radiation": "W/m²",
+      "global_tilted_irradiance": "W/m²",
+      "temperature_2m": "°C",
+      "cloud_cover": "%",
+      "wind_speed_10m": "m/s"
+    },
+    "site_training_class": "seen",
+    "gtI_orientation_note": "azimuth=180 is north in Open-Meteo's documented GTI convention; matches frozen training source"
+  },
+  "source_comparison": {
+    "total_hours": 8760,
+    "matched_hours": 8760,
+    "coverage_ratio": 1.0,
+    "source_available": true,
+    "all_features_max_abs_difference": 0,
+    "note": "Comparisons are restricted to matching local hours"
+  },
+  "frozen_model_changed": false,
+  "target_is_pvgis_simulated": true,
+  "gtI_azimuth_training_degrees": 180.0,
+  "gtI_azimuth_training_direction": "north",
+  "results_are": "historical reanalysis-driven energy estimates",
+  "outputs": {
+    "features": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\historical\\kuala_lumpur\\historical_kuala_lumpur_features.csv",
+    "hourly": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\historical\\kuala_lumpur\\historical_kuala_lumpur_hourly.csv",
+    "daily": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\historical\\kuala_lumpur\\historical_kuala_lumpur_daily.csv",
+    "monthly": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\historical\\kuala_lumpur\\historical_kuala_lumpur_monthly.csv",
+    "annual": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\historical\\kuala_lumpur\\historical_kuala_lumpur_annual.csv",
+    "feature_audit": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_weather_pipeline_v1\\historical\\kuala_lumpur\\historical_kuala_lumpur_v3_feature_audit.csv"
+  }
+}

@@ -1,0 +1,4 @@
+contrast,from,to,improvement_Hourly_MAE_pct,improvement_Hourly_RMSE_pct,improvement_Daylight_MAE_pct,improvement_Monthly_MAE_pct,improvement_Annual_MAE_pct,R2_change
+Geometry feature effect on RF,RF_Original,RF_Geometry,-0.12360751643951644,-0.12083325304854338,-0.1400637499544368,-1.303997700902439,1.0172873326158542,-2.7541339030046075e-05
+"ET vs RF, identical enhanced features",RF_Geometry,ET_Geometry_Selected,0.9768952504564763,0.9487360362580357,0.9766852097153705,7.863561395248103,18.259248724427184,0.00021560832639977434
+ET: original vs enhanced + tuning,ET_Original,ET_Geometry_Selected,-0.20292893979772458,0.039884880801714505,-0.20941794409882844,-1.4545384175407077,4.968544386524612,8.94073899737613e-06

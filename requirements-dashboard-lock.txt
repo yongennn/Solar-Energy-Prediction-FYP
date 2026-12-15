@@ -1,0 +1,10 @@
+# Direct dashboard packages from the submission Python 3.12 environment.
+streamlit==1.66.1
+pandas==2.3.3
+numpy==2.4.0
+plotly==6.9.0
+requests==2.32.5
+scikit-learn==1.9.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+tzdata==2025.3

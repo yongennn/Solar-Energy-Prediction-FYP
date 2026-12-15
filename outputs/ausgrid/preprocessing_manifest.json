@@ -1,0 +1,35 @@
+{
+  "created_at_local": "2026-12-09T00:00:27",
+  "source_files": [
+    {
+      "kind": "csv",
+      "file": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\Ausgrid_solar_home_data\\Solar home 2010-2011.csv",
+      "member": null
+    },
+    {
+      "kind": "csv",
+      "file": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\Ausgrid_solar_home_data\\Solar home 2011-2012.csv",
+      "member": null
+    },
+    {
+      "kind": "csv",
+      "file": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\Ausgrid_solar_home_data\\Solar home 2012-2013.csv",
+      "member": null
+    }
+  ],
+  "dataset_definition": "GC + observed CL; GG excluded from household demand",
+  "interval_time_rule": "Header labels interval end; 0:00 means end of measurement day",
+  "strict_quality": true,
+  "quality_flags": {
+    "Row Quality: <NULL>": 538861
+  },
+  "chunk_rows": 2000,
+  "coverage_threshold": 0.95,
+  "n_raw_customers_seen": 300,
+  "candidate_path": "ausgrid_hourly_model_candidate.parquet",
+  "notes": [
+    "Do not assume missing CL means metered zero",
+    "DST and quality code meanings require documentation verification",
+    "No final train/test split or baseline model chosen yet"
+  ]
+}

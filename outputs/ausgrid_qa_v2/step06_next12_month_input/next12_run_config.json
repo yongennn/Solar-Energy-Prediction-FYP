@@ -1,0 +1,21 @@
+{
+  "forecast_start": "2012-07-01",
+  "forecast_months": 12,
+  "training_target_start": "2011-07-01",
+  "training_target_end": "2012-06-01",
+  "historical_input_months": [
+    1,
+    6,
+    12
+  ],
+  "validation_households": 211,
+  "unseen_test_households": 52,
+  "seed": 42,
+  "monthly_model_selection_metric": "12-step validation Monthly_MAE_kWh",
+  "validation_selected_models": {
+    "1": "HistGB",
+    "6": "ExtraTrees",
+    "12": "ExtraTrees"
+  },
+  "description": "Models trained on development households before 2012-07; validation and unseen-household evaluation forecast all Jul 2012 to Jun 2013 months without future actual lags."
+}

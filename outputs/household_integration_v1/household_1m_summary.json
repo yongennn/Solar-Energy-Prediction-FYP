@@ -1,0 +1,11 @@
+{
+  "historical_input_months": 1,
+  "forecast_start_month": "2026-11-01",
+  "forecast_end_month": "2027-10-01",
+  "forecast_horizon_months": 12,
+  "forecast_12_month_total_kWh": 5066.647167722511,
+  "estimated_hourly_records": 8760,
+  "profile_type": "weekday_hour",
+  "monthly_hourly_energy_conservation_passed": true,
+  "interpretation": "monthly kWh = ML forecast; hourly kWh = profile-based estimate, not independently ML-predicted"
+}

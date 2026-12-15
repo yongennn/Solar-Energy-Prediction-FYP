@@ -1,0 +1,35 @@
+{
+  "best_standalone_ET_config": 3,
+  "best_standalone_ET_params": {
+    "n_estimators": 160,
+    "max_depth": 22,
+    "min_samples_leaf": 4,
+    "max_features": 0.7
+  },
+  "best_standalone_ET_score": 1.0511270051033155,
+  "best_blend_ET_config": 3,
+  "best_blend_ET_params": {
+    "n_estimators": 160,
+    "max_depth": 22,
+    "min_samples_leaf": 4,
+    "max_features": 0.7
+  },
+  "best_blend_et_weight": 0.25,
+  "best_blend_score": 0.9892213096233404,
+  "best_overall_validation_type": "ET_RF_Blend",
+  "RF_reference_score": 1.0,
+  "selection_years": [
+    2020,
+    2021
+  ],
+  "fold_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "ipoh"
+  ],
+  "selection_weights": {
+    "hourly": 0.45,
+    "monthly": 0.35,
+    "annual": 0.2
+  }
+}

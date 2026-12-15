@@ -1,0 +1,122 @@
+{
+  "experiment": "Solar Extra Trees Optuna V3",
+  "root": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP",
+  "source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_size_bytes": 36216336,
+  "run_hash": "223e3efa4d8c",
+  "folds": [
+    {
+      "year": 2020,
+      "site": "kuala_lumpur"
+    },
+    {
+      "year": 2020,
+      "site": "george_town"
+    },
+    {
+      "year": 2020,
+      "site": "ipoh"
+    },
+    {
+      "year": 2021,
+      "site": "kuala_lumpur"
+    },
+    {
+      "year": 2021,
+      "site": "george_town"
+    },
+    {
+      "year": 2021,
+      "site": "ipoh"
+    }
+  ],
+  "train_rows_per_fold": 90000,
+  "full_fit_rows": 946602,
+  "seed": 42,
+  "n_jobs": 4,
+  "optuna_trials_total": 60,
+  "optuna_best_value": 1.028980264213752,
+  "optuna_best_params": {
+    "n_estimators": 400,
+    "max_depth": 12,
+    "min_samples_split": 7,
+    "min_samples_leaf": 4,
+    "max_features": 0.7,
+    "bootstrap": false
+  },
+  "selection": {
+    "selected_ET": "ExtraTrees_Optuna_V3",
+    "selected_ET_params": {
+      "n_estimators": 400,
+      "max_depth": 12,
+      "min_samples_split": 7,
+      "min_samples_leaf": 4,
+      "max_features": 0.7,
+      "bootstrap": false
+    },
+    "optuna_best_params": {
+      "n_estimators": 400,
+      "max_depth": 12,
+      "min_samples_split": 7,
+      "min_samples_leaf": 4,
+      "max_features": 0.7,
+      "bootstrap": false
+    },
+    "RF_params": {
+      "n_estimators": 100,
+      "max_depth": 20,
+      "min_samples_leaf": 4,
+      "max_features": 0.8
+    },
+    "RF_score": 1.0,
+    "old_ET_score": 1.0511270051033152,
+    "new_ET_score": 1.028980264213752,
+    "selection_basis": "2020-2021 historical spatial validation only",
+    "2023_used_for_selection": false,
+    "source_fingerprint": "223e3efa4d8c",
+    "features": [
+      "shortwave_radiation",
+      "global_tilted_irradiance",
+      "temperature_2m",
+      "cloud_cover",
+      "wind_speed_10m",
+      "latitude",
+      "longitude",
+      "hour_sin",
+      "hour_cos",
+      "doy_sin",
+      "doy_cos"
+    ]
+  },
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "validation_score_weights": {
+    "hourly": 0.45,
+    "monthly": 0.35,
+    "annual": 0.2
+  },
+  "2023_is_pristine_test": false,
+  "limitations": [
+    "2023 already inspected in previous work",
+    "PVGIS simulated target not physical meter observation",
+    "historical 2020-2021 selection folds re-used; this is exploratory refinement, not independent unbiased discovery",
+    "same selected historical folds can overfit through repeated optimization",
+    "2023 annual unseen has two sites only"
+  ],
+  "versions": {
+    "python": "3.12.2",
+    "sklearn": "1.9.0",
+    "optuna": "5.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+feature,matched_rows,MAE_feature_units,max_abs_difference
+shortwave_radiation,140088,0.0,0.0
+global_tilted_irradiance,140088,0.0,0.0
+temperature_2m,140088,0.0,0.0
+cloud_cover,140088,0.0,0.0
+wind_speed_10m,140088,0.0,0.0

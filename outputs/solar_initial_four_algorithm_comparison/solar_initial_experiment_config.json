@@ -1,0 +1,73 @@
+{
+  "comparison_type": "supplementary retrospective initial four independent models",
+  "source": "c:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "target": "pvgis_reference_w_per_kwp",
+  "target_unit": "W/kWp",
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "seen_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru",
+    "ipoh",
+    "melaka",
+    "alor_setar"
+  ],
+  "validation_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "ipoh"
+  ],
+  "validation_years": [
+    2020,
+    2021
+  ],
+  "training_rule": "other 5 seen sites, years < validation year",
+  "train_sample_max_rows": 90000,
+  "seed": 42,
+  "models": {
+    "Linear Regression (LR)": {
+      "algorithm": "sklearn LinearRegression"
+    },
+    "Random Forest (RF)": {
+      "n_estimators": 100,
+      "max_depth": 20,
+      "min_samples_leaf": 4,
+      "max_features": 0.8
+    },
+    "XGBoost": {
+      "n_estimators": 250,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "objective": "reg:squarederror",
+      "tree_method": "hist"
+    },
+    "Extra Trees (ET)": {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_leaf": 3,
+      "max_features": 0.8
+    }
+  },
+  "solar_postprocessing": "clip [0,1200] W/kWp; GTI<=1 => 0 for all algorithms",
+  "hourly_rank_metric": "Hourly_MAE_W_per_kWp",
+  "limitations": [
+    "PVGIS-simulated output, not measured household rooftop generation",
+    "This is retrospective; earlier related experiments already inspected 2020–2023 data",
+    "Winner depends on validation; no prior assumption of RF/ET winning",
+    "This initial comparison does not provide an independent untouched 2023 test"
+  ]
+}

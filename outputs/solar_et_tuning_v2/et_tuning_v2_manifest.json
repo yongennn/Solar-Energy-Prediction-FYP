@@ -1,0 +1,168 @@
+{
+  "title": "Extra Trees V2 tuning plus optionally RF-weighted ensemble",
+  "source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_size": 36216336,
+  "source_mtime_ns": 1794223486553990600,
+  "run_hash": "2cb5abe8b46d",
+  "selection_years": [
+    2020,
+    2021
+  ],
+  "selection_holdout_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "ipoh"
+  ],
+  "training_rule": "for each tuning fold train on other 5 sites, historical years strictly before held-out year",
+  "tuning_sample_max_rows": 90000,
+  "final_train_rows": 946602,
+  "validation_rf_metrics": {
+    "n_hours": 52632,
+    "n_months": 72,
+    "n_years": 6,
+    "Hourly_MAE": 9.968372498630496,
+    "Hourly_RMSE": 21.105996271565555,
+    "Hourly_R2": 0.9897379962106612,
+    "Daylight_MAE": 20.580956299454996,
+    "Hourly_Bias": 1.1634693245453485,
+    "Monthly_MAE": 3.401864933956451,
+    "Monthly_RMSE": 4.194303879639583,
+    "Monthly_Bias": 0.8504960762426502,
+    "Annual_MAE": 38.50146658263683,
+    "Annual_RMSE": 47.111011552761354,
+    "Annual_Bias": 10.20595291491179
+  },
+  "frozen_selection": {
+    "best_standalone_ET_config": 3,
+    "best_standalone_ET_params": {
+      "n_estimators": 160,
+      "max_depth": 22,
+      "min_samples_leaf": 4,
+      "max_features": 0.7
+    },
+    "best_standalone_ET_score": 1.0511270051033155,
+    "best_blend_ET_config": 3,
+    "best_blend_ET_params": {
+      "n_estimators": 160,
+      "max_depth": 22,
+      "min_samples_leaf": 4,
+      "max_features": 0.7
+    },
+    "best_blend_et_weight": 0.25,
+    "best_blend_score": 0.9892213096233404,
+    "best_overall_validation_type": "ET_RF_Blend",
+    "RF_reference_score": 1.0,
+    "selection_years": [
+      2020,
+      2021
+    ],
+    "fold_sites": [
+      "kuala_lumpur",
+      "george_town",
+      "ipoh"
+    ],
+    "selection_weights": {
+      "hourly": 0.45,
+      "monthly": 0.35,
+      "annual": 0.2
+    }
+  },
+  "final_training": "2005-2022 seen locations only",
+  "2023_is_pristine": false,
+  "2022_is_pristine": false,
+  "features_in_order": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "RF_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "ET_grid": [
+    {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_leaf": 3,
+      "max_features": 0.8
+    },
+    {
+      "n_estimators": 160,
+      "max_depth": 22,
+      "min_samples_leaf": 2,
+      "max_features": 0.8
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 3,
+      "max_features": 0.8
+    },
+    {
+      "n_estimators": 160,
+      "max_depth": 22,
+      "min_samples_leaf": 4,
+      "max_features": 0.7
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 26,
+      "min_samples_leaf": 2,
+      "max_features": 1.0
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 18,
+      "min_samples_leaf": 2,
+      "max_features": 0.65
+    },
+    {
+      "n_estimators": 160,
+      "max_depth": null,
+      "min_samples_leaf": 4,
+      "max_features": 0.9
+    },
+    {
+      "n_estimators": 240,
+      "max_depth": 24,
+      "min_samples_leaf": 3,
+      "max_features": 1.0
+    }
+  ],
+  "blend_formula": "weight_ET * ExtraTrees_prediction + (1-weight_ET) * RF_prediction",
+  "candidate_model_paths": {
+    "RF_Baseline": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_et_tuning_v2\\rf_34facc1e45cd.joblib",
+    "ExtraTrees_Original": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_et_tuning_v2\\et_a2b64fb469a9.joblib",
+    "ExtraTrees_Tuned": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_et_tuning_v2\\et_35e8001b02c4.joblib",
+    "Blend_ExtraTrees_Component": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_et_tuning_v2\\et_35e8001b02c4.joblib"
+  },
+  "source_references": {
+    "ExtraTrees": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesRegressor.html",
+    "RF_literature": "https://doi.org/10.1016/j.energy.2023.127807"
+  },
+  "software": {
+    "python": "3.12.2",
+    "sklearn": "1.9.0",
+    "pandas": "2.3.3"
+  },
+  "limitations": [
+    "PVGIS targets are simulations, not rooftop power measurements",
+    "2023 previously reviewed, retrospective only, not fresh holdout",
+    "2020\u20132021 tuning fold training is subsampled; final uses selected configuration on larger data",
+    "only three sites selected for tuning spatial holdouts and two truly unseen sites in 2023",
+    "blend incorporates RF baseline and must be described as a hybrid, not standalone ET",
+    "monthly/annual PV output accuracy does not directly establish household bill error",
+    "neither model has been verified for unseen future meteorological conditions or actual rooftops",
+    "do not modify tuning parameters after viewing 2023 diagnostics and label it independent"
+  ]
+}

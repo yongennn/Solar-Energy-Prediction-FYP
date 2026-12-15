@@ -1,0 +1,25 @@
+{
+  "pipeline_version": "stage2-v1.0",
+  "site_id": "kuala_lumpur",
+  "model_sha256": "0db079fa686e0a7c976dabfe2df7169e6da528e84c8d3562f42d407b3a26c2bb",
+  "source_signature": {
+    "filename": "aligned_fullhistory_weather_and_pvgis_reference.parquet",
+    "size_bytes": 36216336,
+    "modified_ns": 1794223486553990600
+  },
+  "feature_order": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "rows": 166527,
+  "weather": "Open-Meteo ERA5 reanalysis; PVGIS target excluded from inference"
+}

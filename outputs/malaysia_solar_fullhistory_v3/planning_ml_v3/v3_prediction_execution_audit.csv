@@ -1,0 +1,9 @@
+site_id,hours,prediction_source,parquet_path
+kuala_lumpur,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\kuala_lumpur_hourly_ml_v3.parquet
+george_town,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\george_town_hourly_ml_v3.parquet
+johor_bahru,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\johor_bahru_hourly_ml_v3.parquet
+ipoh,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\ipoh_hourly_ml_v3.parquet
+melaka,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\melaka_hourly_ml_v3.parquet
+alor_setar,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\alor_setar_hourly_ml_v3.parquet
+kuantan,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\kuantan_hourly_ml_v3.parquet
+kota_bharu,166527,fresh_v3_inference,C:\Users\USER\OneDrive - Asia Pacific University of Technology And Innovation (APU)\Desktop\FYP\outputs\malaysia_solar_fullhistory_v3\planning_ml_v3\hourly_by_site\kota_bharu_hourly_ml_v3.parquet

@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+:root{--paper:#f7f4e9;--card:#fffdf7;--ink:#343d32;--muted:#797766;--green:#3f7055;--clay:#bd563c;--gold:#dfa64e;--line:#e4ddcb;--body:'Nunito Sans','Segoe UI',Arial,sans-serif;--display:'Lora',Georgia,serif}
+html,body,.stApp,[data-testid="stAppViewContainer"]{background:var(--paper);color:var(--ink);font-family:var(--body)}
+[data-testid="stHeader"]{background:transparent}
+[data-testid="stMainBlockContainer"]{max-width:1380px;padding:2rem clamp(1rem,3.5vw,3.5rem) 3rem}
+h1,h2,h3{font-family:var(--display)!important;color:var(--ink);letter-spacing:-.035em;overflow-wrap:normal}
+h1{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.1}
+h2{font-size:clamp(1.65rem,2.8vw,2.3rem);line-height:1.2}
+h3{font-size:1.3rem;line-height:1.35}
+p{line-height:1.65}
+[data-testid="stCaptionContainer"]{color:var(--muted)}
+section[data-testid="stSidebar"]{background:#efeada;border-right:1px solid var(--line)}
+section[data-testid="stSidebar"] [data-testid="stButton"] button{width:100%;min-height:46px;padding:.72rem .8rem;justify-content:flex-start;text-align:left;border-radius:12px;font-size:.87rem}
+section[data-testid="stSidebar"] [data-testid="stButton"] button p{white-space:normal;word-break:normal;overflow-wrap:normal;text-align:left;font-size:.87rem}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="secondary"]{background:transparent;border-color:transparent;color:#676c59}
+section[data-testid="stSidebar"] [data-testid="stButton"] button[kind="primary"]{background:#f6e4d6;border-color:#e8cbb6;color:#a14932;box-shadow:inset 3px 0 var(--clay)}
+.side-brand{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font:600 1.8rem var(--display);color:var(--clay)}
+.sun-logo{width:38px;height:38px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.side-tagline,.side-group{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:#8c8069;font-weight:700}
+.side-tagline{margin:0 0 26px 48px}.side-group{margin:22px 0 10px}
+.hinata-header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.hinata-header .name{font:600 1.15rem var(--display);color:var(--green)}
+.hinata-header .name .sun-logo{height:28px;width:28px;margin-right:6px}
+.hinata-header .meta{font-size:.75rem;color:var(--muted)}
+.eyebrow{color:var(--clay);font-size:.69rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:10px 0 6px}
+.section-step{display:inline-block;padding:6px 12px;background:#eaf0df;border:1px solid #d9e2cb;border-radius:30px;color:#4b7052;font-size:.68rem;letter-spacing:.07em;font-weight:700;margin-bottom:8px}
+[data-testid="stMetric"]{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px #6e664107}
+[data-testid="stMetricValue"]{font-family:var(--display);font-size:clamp(1.5rem,2.5vw,2.1rem);color:var(--green)}
+[data-testid="stMetricLabel"]{color:#747763}
+/* Native containers keep their own flex, grid, widths and padding. */
+[data-testid="stVerticalBlockBorderWrapper"]{background:var(--card);border-color:var(--line);border-radius:18px}
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button{min-height:44px;padding:.65rem 1.1rem;border-radius:12px;border:1px solid #dcd4be;background:var(--card);color:var(--green);font-family:var(--body);font-weight:600;word-break:normal;overflow-wrap:normal}
+[data-testid="stButton"] button p,[data-testid="stDownloadButton"] button p{word-break:normal;overflow-wrap:normal;line-height:1.45}
+[data-testid="stButton"] button[kind="primary"]{background:var(--clay);border-color:var(--clay);color:white}
+[data-testid="stButton"] button:hover,[data-testid="stDownloadButton"] button:hover{border-color:var(--clay)}
+[data-testid="stButton"] button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* Expander summary, arrow, icon fonts and native flex layout are untouched. */
+[data-testid="stExpander"]{background:var(--card);border-color:var(--line);border-radius:14px;margin-block:8px}
+[data-testid="stAlert"]{border-radius:13px}
+[data-testid="stDataFrame"]{border-radius:12px}
+.status-strip{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border:1px solid #d7e2ce;border-radius:14px;background:#edf2e4;color:var(--green);font-size:.83rem;margin-bottom:20px}.status-strip .sep{color:#a1ad97}
+.hero-stat{background:#eaf0dd;border:1px solid #d3dfc7;border-radius:20px;padding:24px 28px;margin:14px 0 24px}
+.hero-stat .label{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#50755b}
+.hero-stat .number{font:600 clamp(2rem,4vw,3.1rem) var(--display);color:#32664d;margin:8px 0}
+.hero-stat .detail{color:#65715d;font-size:.86rem}
+.recommend-card{background:#edf3e7;border:1px solid #cbdcc0;border-radius:20px;padding:24px 28px;margin:12px 0 22px}
+.recommend-card .title{font:600 1.6rem/1.3 var(--display);color:#31684e;margin:8px 0}.recommend-card p{color:#536a57;margin:0}
+.comparison-card{background:#fcf7eb;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px;min-height:95px}
+.comparison-card.comparison-solar{background:#ecf3e7;border-color:#cbdcc4}.comparison-card h3{font-size:1.15rem;margin:8px 0}
+.comparison-kicker{font-size:.72rem;letter-spacing:.12em;font-weight:700;color:var(--clay)}.comparison-solar .comparison-kicker{color:var(--green)}
+.roof-result{display:flex;flex-direction:column;gap:6px;padding:18px 22px;border-radius:16px;border:1px solid #d0dfc9;background:#eff4e9;margin:14px 0}
+.roof-result span{font-size:.8rem;font-weight:700;color:var(--green)}.roof-result strong{font:600 1.9rem var(--display);color:var(--green)}.roof-result small{font-size:.78rem;color:var(--muted)}
+.bill-month-label{font-size:.82rem;font-weight:700;color:#717761;margin:4px 0 6px}
+.footer{border-top:1px solid var(--line);color:#8b8877;font-size:.74rem;padding-top:18px;margin-top:38px}
+/* Immersive Welcome is confined to the main region; native sidebar stays visible. */
+[data-testid="stMainBlockContainer"]:has(.st-key-welcome_stage){max-width:none!important;padding:0!important}
+[data-testid="stMainBlockContainer"]:has(.st-key-welcome_stage)>[data-testid="stVerticalBlock"]{gap:0}
+.stApp:has(.st-key-welcome_stage) .footer{display:none}
+.st-key-welcome_stage{position:relative;isolation:isolate;overflow:hidden;background:#e8e9d8;border:0;border-radius:0;box-shadow:none;margin:0;min-height:100svh;padding:clamp(90px,22svh,200px) clamp(28px,6vw,92px) 70px}
+.st-key-welcome_stage::before{content:'';position:absolute;inset:-1%;z-index:-2;background-image:var(--welcome-painting);background-size:cover;background-position:60% center;transform-origin:65% 55%;pointer-events:none}
+.st-key-welcome_stage::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,250,231,.9),rgba(255,250,231,.61) 38%,rgba(255,250,231,.04) 84%);pointer-events:none}
+.welcome-title{display:flex;align-items:center;gap:16px;font:500 clamp(2.3rem,4.6vw,4.8rem)/1.12 var(--display)!important;letter-spacing:-.045em!important;color:#36553b!important;margin:0 0 22px!important;max-width:100%}
+.welcome-title .sun-logo{width:clamp(38px,4vw,58px);height:clamp(38px,4vw,58px)}
+.welcome-sub{font:400 clamp(1.05rem,1.6vw,1.35rem)/1.65 var(--body);max-width:360px;color:#4a6248;margin:0 0 28px}
+.st-key-welcome_stage [data-testid="stButton"]{min-width:210px;width:fit-content;max-width:100%}
+.st-key-welcome_stage [data-testid="stButton"] button{min-height:52px;padding:.85rem 1.5rem;white-space:nowrap}
+.st-key-welcome_stage [data-testid="stButton"] button p{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.header-art{width:126px;height:62px;flex-shrink:0;border-radius:40% 15% 35% 18%;background-size:cover;background-position:center}
+.recommend-card{position:relative;isolation:isolate;overflow:hidden}
+.recommend-card::before{content:'';position:absolute;inset:0 0 0 auto;width:26%;z-index:-1;background-image:var(--recommend-painting);background-size:cover;background-position:center;opacity:.13;mask-image:linear-gradient(90deg,transparent,black);pointer-events:none}
+[data-testid="stDataFrame"]{border:1px solid #eee8da;background:var(--card);--gdg-bg-cell:#fffdf7;--gdg-border-color:#eee8da;--gdg-horizontal-border-color:#eee8da}
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"]{height:38px!important;padding:0!important;margin-bottom:2px!important}
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:.15rem}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"]{padding-bottom:18px}
+section[data-testid="stSidebar"] [data-testid="stButton"] button{min-height:46px;padding:.65rem .85rem;font-size:.96rem}
+section[data-testid="stSidebar"] [data-testid="stButton"] button p{font-family:var(--body);font-size:.96rem;line-height:1.4;text-align:left}
+section[data-testid="stSidebar"] [data-testid="stButton"] button>div{width:100%;justify-content:flex-start}
+.side-brand{margin:0 0 4px;font-size:1.65rem}
+.side-tagline{margin:0 0 12px 48px}.side-group{margin:12px 0 7px}
+
+@media(max-width:700px){[data-testid="stMainBlockContainer"]{padding:1.2rem 1rem 2rem}.st-key-welcome_stage{padding:clamp(100px,20svh,170px) 26px 70px;min-height:100svh}.welcome-title{gap:11px}.welcome-sub{max-width:270px}.header-art{width:82px;height:54px}.hinata-header .meta{display:none}.status-strip{font-size:.78rem}.hero-stat,.recommend-card{padding:20px}.comparison-card{min-height:0}}
+@media(prefers-reduced-motion:reduce){.st-key-welcome_stage::before{animation:none!important;transform:none!important}}
+
+
+/* Scoped adjustments only. Original forms, tables, charts and remaining pages retain their styling. */
+.update-page{display:none}
+/* Original approved house-with-panels artwork, expanded within its existing header area. */
+.stApp:has([data-page="configure"]) .hinata-header{flex-wrap:wrap;row-gap:18px}
+.stApp:has([data-page="configure"]) .header-art{order:3;flex:1 0 100%;width:100%;height:clamp(150px,15vw,205px);border-radius:18px;background-size:cover;background-position:center 61%}
+/* Compact Energy hero stays in ordinary flow; cards cannot overlap it. */
+.stApp:has([data-page="energy"]) .st-key-compact_page_intro{padding:18px 23px 15px;border:1px solid #dce4d2;border-left:4px solid #88a17c;border-radius:17px;background:linear-gradient(110deg,#edf2e4,#f7f4e9);margin:0 0 15px;min-height:0;position:relative}
+.stApp:has([data-page="energy"]) .st-key-compact_page_intro h2{font-size:clamp(1.65rem,2.2vw,2.05rem);line-height:1.2;margin:0;padding-block:2px}
+.stApp:has([data-page="energy"]) .st-key-compact_page_intro .eyebrow{margin:0 0 4px}
+.stApp:has([data-page="energy"]) .st-key-compact_page_intro p{font-size:.95rem;line-height:1.55;margin-bottom:0;max-width:900px}
+/* Smaller comparison title, cream/sage framing and restrained terracotta accent. */
+.stApp:has([data-page="compare"]) .st-key-compact_page_intro{padding:23px 27px 20px;background:linear-gradient(120deg,#f9f0df,#eff2e5 72%,#e7eddd);border:1px solid #e1ddca;border-radius:19px;border-top:3px solid #bc745a;margin:0 0 20px;text-align:left}
+.stApp:has([data-page="compare"]) .st-key-compact_page_intro h2{font-size:clamp(1.65rem,2.3vw,2.15rem);line-height:1.2;margin:0;padding-block:3px}
+.stApp:has([data-page="compare"]) .st-key-compact_page_intro .eyebrow{margin:0 0 6px}
+.stApp:has([data-page="compare"]) .st-key-compact_page_intro p{max-width:920px;margin-bottom:0}
+/* Continuous sunset-water foundation below results, not an image card. */
+.stApp:has([data-page="compare"]) [data-testid="stMainBlockContainer"]{position:relative;isolation:isolate;padding-bottom:230px}
+.stApp:has([data-page="compare"]) [data-testid="stMainBlockContainer"]::before{content:'';position:absolute;pointer-events:none;z-index:-1;inset:auto 0 0;height:510px;background-image:linear-gradient(180deg,#f7f4e9 0%,#f7f4e9e8 15%,#f7f4e94d 45%,transparent 72%),var(--comparison-water);background-size:100% 100%,cover;background-position:center,center 60%;background-repeat:no-repeat}
+/* Welcome is static and unfiltered; its approved painting, composition and button stay unchanged. */
+.st-key-welcome_stage::before{animation:none!important;transform:none!important;filter:none!important}
+.st-key-welcome_stage *,.st-key-welcome_stage *::before,.st-key-welcome_stage *::after{animation:none!important;transition:none!important}
+@media(max-width:700px){
+ .stApp:has([data-page="configure"]) .header-art{height:150px;background-position:63% center}
+ .stApp:has([data-page="energy"]) .st-key-compact_page_intro{padding:16px 17px 13px}
+ .stApp:has([data-page="compare"]) .st-key-compact_page_intro{padding:19px 18px 16px}
+ .stApp:has([data-page="compare"]) [data-testid="stMainBlockContainer"]{padding-bottom:190px}
+ .stApp:has([data-page="compare"]) [data-testid="stMainBlockContainer"]::before{height:430px}
+}
+
+/* Package refinement: section-wide solar explanation; native grid stacks responsively. */
+.solar-use-insight{padding:16px 18px;background:#f1f3e9;border:1px solid #d9e2d2;border-radius:14px;color:#344b3d;line-height:1.65;font-size:.98rem;margin-top:8px}
+.st-key-solar_use_section [data-testid="stMetric"]{margin-block:10px}
+@media(max-width:900px){.st-key-solar_use_section [data-testid="stHorizontalBlock"]{flex-wrap:wrap}.st-key-solar_use_section [data-testid="stColumn"]{flex:1 1 100%!important;width:100%!important;min-width:0!important}.solar-use-insight{padding:14px 16px}}
+
+/* Final handoff: original paintings integrated into native page introductions. */
+.st-key-page_intro{position:relative;isolation:isolate;margin:0 0 22px}
+.st-key-page_intro [data-testid="stElementContainer"]:has(.art-layer){position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.st-key-page_intro [data-testid="stElementContainer"]:not(:has(.art-layer)){position:relative;z-index:1}
+.art-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.art-layer img{width:100%;height:100%;object-fit:cover;display:block}
+.stApp:has([data-page="configure"]) .st-key-page_intro{overflow:hidden;min-height:235px;padding:32px 36px;border-radius:22px;border:1px solid #dedfce;background:#f7f4e9;display:flex;flex-direction:column;justify-content:center}
+.stApp:has([data-page="configure"]) .art-layer::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fbf6e9f5,#fbf6e9e0 36%,#fbf6e975 59%,transparent 82%)}
+.stApp:has([data-page="configure"]) .st-key-page_intro h2{max-width:650px}
+.stApp:has([data-page="configure"]) .st-key-page_intro p{max-width:580px;color:#4d604d}
+/* Farm scene beside the compact annual introduction; six metrics stay in normal flow. */
+.stApp:has([data-page="energy"]) .st-key-page_intro{overflow:hidden;min-height:215px;padding:26px 49% 24px 28px;border:1px solid #dce4d2;border-radius:22px;background:#edf2e4;display:flex;flex-direction:column;justify-content:center}
+.stApp:has([data-page="energy"]) .art-layer{inset:0 0 0 49%}
+.stApp:has([data-page="energy"]) .art-layer::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#edf2e4,transparent 27%)}
+.stApp:has([data-page="energy"]) .st-key-page_intro h2{font-size:clamp(1.65rem,2.2vw,2.05rem);line-height:1.2}
+.stApp:has([data-page="energy"]) .st-key-page_intro p{font-size:.95rem;line-height:1.6;margin-bottom:0}
+/* Comparison remains content-first; existing river painting blends into the page foundation. */
+.stApp:has([data-page="compare"]) .st-key-page_intro{padding:23px 27px 20px;background:linear-gradient(120deg,#f9f0df,#eff2e5 72%,#e7eddd);border:1px solid #e1ddca;border-radius:19px;border-top:3px solid #bc745a}
+.stApp:has([data-page="compare"]) .st-key-page_intro h2{font-size:clamp(1.65rem,2.3vw,2.15rem);line-height:1.2}
+/* Flower-field media panel, distinct from the energy farm composition. */
+.stApp:has([data-page="investment"]) .st-key-page_intro{overflow:hidden;min-height:285px;padding:32px 30px 32px 43%;background:#edf2e5;border:1px solid #d6dfcc;border-radius:23px;display:flex;flex-direction:column;justify-content:center}
+.stApp:has([data-page="investment"]) .art-layer{inset:0 61% 0 0}
+.stApp:has([data-page="investment"]) .art-layer img{object-position:52% center}
+.stApp:has([data-page="investment"]) .st-key-page_intro h2{font-size:clamp(1.8rem,2.7vw,2.55rem)}
+.stApp:has([data-page="investment"]) .recommend-card{border-color:#d0ddc3;background:#e9f1e1}
+/* Farm animals form a wide editorial opener; research text and findings remain below. */
+.evidence-scene{height:clamp(205px,23vw,290px);width:100%;overflow:hidden;border-radius:18px;margin:0 0 22px}
+.evidence-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.stApp:has([data-page="evidence"]) .st-key-page_intro{text-align:center}
+.stApp:has([data-page="evidence"]) .st-key-page_intro h2{max-width:920px;margin-inline:auto}
+.stApp:has([data-page="evidence"]) .st-key-page_intro p{max-width:760px;margin-inline:auto}
+.st-key-monthly_energy_section [data-testid="stDownloadButton"],.st-key-hourly_energy_section [data-testid="stDownloadButton"]{margin-top:5px}
+@media(max-width:1050px){
+ .stApp:has([data-page="energy"]) .st-key-page_intro{padding-right:42%;min-height:225px}
+ .stApp:has([data-page="energy"]) .art-layer{inset-inline-start:60%}
+ .stApp:has([data-page="configure"]) .st-key-page_intro{padding:26px 28px}
+ .stApp:has([data-page="configure"]) .st-key-page_intro p{max-width:65%}
+ .stApp:has([data-page="investment"]) .st-key-page_intro{padding-left:40%}
+ .stApp:has([data-page="investment"]) .art-layer{inset-inline-end:64%}
+}
+@media(max-width:700px){
+ .stApp:has([data-page="configure"]) .st-key-page_intro{padding:24px 20px;min-height:225px}
+ .stApp:has([data-page="configure"]) .art-layer::after{background:linear-gradient(90deg,#fbf6e9ef,#fbf6e9bb 70%,#fbf6e960)}
+ .stApp:has([data-page="configure"]) .st-key-page_intro p{max-width:100%}
+ .stApp:has([data-page="energy"]) .st-key-page_intro{min-height:0;padding:23px 20px 175px}
+ .stApp:has([data-page="energy"]) .art-layer{inset:auto 0 0;height:155px}
+ .stApp:has([data-page="energy"]) .art-layer::after{background:linear-gradient(180deg,#edf2e4,transparent 35%)}
+ .stApp:has([data-page="investment"]) .st-key-page_intro{padding:190px 21px 24px;min-height:0}
+ .stApp:has([data-page="investment"]) .art-layer{inset:0 0 auto;height:170px}
+ .evidence-scene{height:195px}
+ .stApp:has([data-page="compare"]) .st-key-page_intro{padding:19px 18px 16px}
+}
+
+/* Three visual fixes only; retain all newer local page designs and functionality. */
+.st-key-welcome_stage .welcome-title{font-size:clamp(3.25rem,5.5vw,6.15rem)!important;line-height:1.09!important;max-width:100%}
+.st-key-welcome_stage .welcome-title .sun-logo{width:clamp(48px,4.7vw,70px);height:clamp(48px,4.7vw,70px)}
+/* Reuse the current single animal image; never add a duplicate banner. */
+.stApp:has([data-page="evidence"]) .st-key-page_intro{width:100%;max-width:none;margin:0 0 20px;gap:0;text-align:center}
+.stApp:has([data-page="evidence"]) .st-key-page_intro [data-testid="stElementContainer"]:has(.evidence-scene){margin:6px 0 22px}
+.stApp:has([data-page="evidence"]) .evidence-scene{display:block;width:100%;height:clamp(220px,21vw,285px);margin:0;border-radius:20px;border:1px solid #dfdecd;box-shadow:0 9px 28px rgba(85,73,38,.07);overflow:hidden}
+.stApp:has([data-page="evidence"]) .evidence-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%}
+.stApp:has([data-page="evidence"]) .st-key-page_intro .eyebrow{margin:4px 0 9px}
+.stApp:has([data-page="evidence"]) .st-key-page_intro h2{max-width:1020px;font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.2;margin:0 auto 9px;padding-block:0}
+.stApp:has([data-page="evidence"]) .st-key-page_intro p{max-width:820px;margin:0 auto;line-height:1.6}
+/* Tall flower field left; unchanged savings, recommendation and metrics right. */
+.stApp:has([data-page="investment"]) .st-key-investment_overview{margin:10px 0 28px}
+.stApp:has([data-page="investment"]) .investment-art{width:100%;height:clamp(600px,56vw,850px);border-radius:22px;border:1px solid #dedccb;background-image:var(--investment-art);background-size:cover;background-position:29% center;background-repeat:no-repeat;box-shadow:0 10px 28px rgba(85,73,38,.07)}
+/* The existing generic heading helper stays unchanged; suppress its duplicate decorative layer in this summary only. */
+.stApp:has([data-page="investment"]) .st-key-investment_summary .art-layer{display:none}
+.stApp:has([data-page="investment"]) .st-key-investment_summary .st-key-page_intro{padding:0;min-height:0;display:block;overflow:visible;background:transparent;border:0;border-radius:0;margin:0 0 8px}
+.stApp:has([data-page="investment"]) .st-key-investment_summary h2{font-size:clamp(2rem,2.9vw,2.7rem);line-height:1.17}
+.stApp:has([data-page="investment"]) .st-key-investment_summary .hero-stat{padding:20px 23px;margin:12px 0 16px}
+.stApp:has([data-page="investment"]) .st-key-investment_summary .recommend-card{padding:21px 24px;background:#eef4e7;border:1px solid #c6d9c1;border-left:4px solid #658768;margin:12px 0 14px}
+.stApp:has([data-page="investment"]) .st-key-investment_summary [data-testid="stMetric"]{padding:15px 13px;border-radius:13px}
+.stApp:has([data-page="investment"]) .st-key-investment_summary [data-testid="stMetricValue"]{font-size:clamp(1.2rem,1.65vw,1.65rem)}
+@media(max-width:1100px){
+ .st-key-investment_summary [data-testid="stHorizontalBlock"]{flex-wrap:wrap}
+ .st-key-investment_summary [data-testid="stColumn"]{flex:1 1 calc(50% - 12px)!important;min-width:0!important}
+}
+@media(max-width:850px){
+ .st-key-welcome_stage .welcome-title{font-size:clamp(2.5rem,7vw,4.8rem)!important}
+ .stApp:has([data-page="evidence"]) .evidence-scene{height:205px}
+ .st-key-investment_overview [data-testid="stHorizontalBlock"]:has(.investment-art){flex-wrap:wrap}
+ .st-key-investment_overview [data-testid="stHorizontalBlock"]:has(.investment-art)>[data-testid="stColumn"]{flex:1 1 100%!important;width:100%!important;min-width:0!important}
+ .stApp:has([data-page="investment"]) .investment-art{height:330px;background-position:center 59%}
+}
+@media(max-width:600px){
+ .st-key-welcome_stage .welcome-title{font-size:clamp(2.3rem,8vw,3.75rem)!important;gap:9px}
+ .st-key-welcome_stage .welcome-title .sun-logo{width:38px;height:38px}
+ .stApp:has([data-page="evidence"]) .evidence-scene{height:172px;border-radius:15px}
+ .stApp:has([data-page="evidence"]) .st-key-page_intro h2{font-size:1.9rem}
+ .stApp:has([data-page="investment"]) .investment-art{height:265px;border-radius:15px}
+ .st-key-investment_summary [data-testid="stColumn"]{flex-basis:100%!important}
+}
+
+/* Evidence intro alignment confirmed against the rendered banner. */
+.stApp:has([data-page="evidence"]) .st-key-page_intro h2,
+.stApp:has([data-page="evidence"]) .st-key-page_intro .eyebrow{text-align:center}
+.stApp:has([data-page="evidence"]) .st-key-page_intro [data-testid="stElementContainer"]:has(h2){margin-bottom:10px}
+/* Four final UI fixes: presentation only; warm sunshine and cream. */
+
+:root{--paper:#F8F2DF;--card:#FFF9EA;--green:#697A59;--clay:#C15B40;--gold:#E4B756;--line:#e6d9b9}
+section[data-testid="stSidebar"]{background:#f2e8cc}
+.section-step,.status-strip,.hero-stat,.roof-result,.recommend-card,.comparison-card.comparison-solar{background:#f4e3ad66;border-color:#e4d3a3}
+.hero-stat .number,.recommend-card .title,[data-testid="stMetricValue"]{color:var(--ink)}
+.stApp:has([data-page="energy"]) .st-key-page_intro{background:var(--card)}
+.stApp:has([data-page="energy"]) .art-layer::after{background:linear-gradient(90deg,#FFF9EA,transparent 27%)}
+.stApp:has([data-page="investment"]) .st-key-investment_overview .recommend-card{background:#fff4d3;border-color:#e4d3a3;border-left-color:var(--gold)}
+.stApp:has([data-page="compare"]) [data-testid="stMainBlockContainer"]::before{background-image:linear-gradient(180deg,#F8F2DF 0%,#F8F2DFe8 15%,#F8F2DF4d 45%,transparent 72%),var(--comparison-water)}
+/* The visible sunset divider is the footer's actual border-top. */
+.stApp:has([data-page="compare"]) .footer{border-top:0;color:#494334;background:linear-gradient(90deg,#fff9eaf2,#fff9eacc);border-radius:10px;padding:12px 16px;line-height:1.7}
+/* Preserve the entire paragraph in normal flow below both chart and metrics. */
+.st-key-solar_use_section{height:auto!important;max-height:none!important;overflow:visible!important}
+.st-key-solar_use_section [data-testid="stHorizontalBlock"]{align-items:stretch;margin-bottom:12px}
+.st-key-solar_use_section [data-testid="stElementContainer"]:has(.solar-use-insight){position:relative;clear:both;flex-shrink:0;width:100%;height:auto!important;max-height:none!important;overflow:visible!important}
+.solar-use-insight{display:block;box-sizing:border-box;width:100%;height:auto;max-height:none;overflow:visible;white-space:normal;overflow-wrap:break-word;line-height:1.75;margin:12px 0 4px;padding:19px 22px;color:#494839;background:#fff5d8;border-color:#e7d9b6}
+/* Source order: eyebrow, panorama, title, description. */
+.stApp:has([data-page="evidence"]) .st-key-page_intro .eyebrow{margin:0 0 16px;text-align:center}
+.stApp:has([data-page="evidence"]) .st-key-page_intro [data-testid="stElementContainer"]:has(.evidence-scene){margin:0 0 25px}
+.stApp:has([data-page="evidence"]) .st-key-page_intro h2 a{display:none}
+/* WELCOME FINAL: editorial hierarchy; the existing Streamlit button and image remain intact. */
+.st-key-welcome_stage {
+  padding-top: clamp(110px, 24svh, 220px) !important;
+}
+.st-key-welcome_stage::after {
+  background: linear-gradient(90deg,
+     rgba(255,250,235,.85) 0%, rgba(255,250,235,.70) 24%,
+     rgba(255,250,235,.30) 50%, rgba(255,250,235,0) 76%) !important;
+}
+.st-key-welcome_stage .welcome-title {
+  font-family: var(--display) !important;
+  font-size: clamp(3.3rem, 5.15vw, 5.45rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -.052em !important;
+  gap: clamp(10px, 1vw, 16px) !important;
+  margin: 0 0 22px !important;
+  text-wrap: balance;
+}
+.st-key-welcome_stage .welcome-title .sun-logo {
+  width: clamp(48px, 4.2vw, 61px) !important;
+  height: clamp(48px, 4.2vw, 61px) !important;
+  flex: 0 0 auto;
+}
+.st-key-welcome_stage .welcome-sub {
+  max-width: 445px !important;
+  font: 500 clamp(1.1rem, 1.45vw, 1.33rem)/1.55 var(--body) !important;
+  color: #4b6550 !important;
+  margin: 0 0 27px !important;
+}
+.st-key-welcome_stage .welcome-sub::before {
+  content: ''; display: block; width: 65px; height: 2px;
+  background: #bf7453; margin-bottom: 23px; border-radius: 8px;
+}
+.st-key-welcome_stage .welcome-title,
+.st-key-welcome_stage .welcome-sub,
+.st-key-welcome_stage [data-testid='stButton'] {position:relative;z-index:2}
+.st-key-welcome_stage [data-testid='stButton'] button {
+  border-radius: 13px !important; box-shadow: 0 9px 26px rgba(85,70,42,.12);
+  padding-inline: 26px !important; min-height: 54px !important;
+}
+
+.st-key-welcome_stage .welcome-title{color:#454635!important}
+.st-key-welcome_stage .welcome-sub{color:#585644!important}
+@media(max-width:750px){
+ .st-key-welcome_stage{padding-top:clamp(112px,20svh,170px)!important}
+ .st-key-welcome_stage .welcome-title{font-size:clamp(2.65rem,8vw,4rem)!important;gap:10px!important}
+ .st-key-welcome_stage .welcome-title .sun-logo{width:43px!important;height:43px!important}
+ .st-key-welcome_stage .welcome-sub{max-width:290px!important;font-size:1.1rem!important}
+ .solar-use-insight{padding:15px 16px}
+}
+.stApp:has([data-page="evidence"]) .st-key-page_intro [data-testid="stElementContainer"]:has(.eyebrow){margin-bottom:16px}
+
+/* Sunset footer: plain text over the painting, with no surrounding panel. */
+.stApp:has([data-page="compare"]) .footer{background:transparent;border:0;border-radius:0;box-shadow:none;padding:12px 0;color:#363329;text-shadow:0 1px 3px #fff9ea,0 0 8px #fff9ea}
+
+/* Supervisor review: restrained semantic interpretation, no layout redesign. */
+.assessment-insight {margin:.5rem 0;padding:.65rem .85rem;background:#fffaf0;border-left:3px solid #d7cdb9;border-radius:0 9px 9px 0;color:#45463d;font-size:.94rem;line-height:1.65;overflow-wrap:anywhere;}
+.assessment-insight.insight-positive {border-left-color:#327D70;}
+.assessment-insight.insight-attention {border-left-color:#C78035;}
+.assessment-insight.insight-negative {border-left-color:#B13D32;}
+[class*="st-key-kpi-positive-"] [data-testid="stMetricValue"],.hero-stat.insight-positive .number {color:#327D70!important;}
+[class*="st-key-kpi-attention-"] [data-testid="stMetricValue"] {color:#93621e!important;}
+[class*="st-key-kpi-negative-"] [data-testid="stMetricValue"],.hero-stat.insight-negative .number {color:#B13D32!important;}
+
+/* Clear semantic assessment outcomes; cream editorial surroundings are unchanged. */
+:root{--outcome-positive:#39776F;--outcome-positive-bg:#EAF3EF;--outcome-positive-border:#B8D5CE;--outcome-negative:#DC2626;--outcome-negative-bg:#FEE2E2;--outcome-negative-border:#EF4444;--outcome-attention:#B45309;--outcome-attention-bg:#FEF3C7;--outcome-attention-border:#F59E0B;--outcome-neutral:#475569;}
+.assessment-insight.insight-positive{color:var(--outcome-positive);background:var(--outcome-positive-bg);border-color:var(--outcome-positive-border);}
+.assessment-insight.insight-negative{color:var(--outcome-negative);background:var(--outcome-negative-bg);border-color:var(--outcome-negative-border);}
+.assessment-insight.insight-attention{color:var(--outcome-attention);background:var(--outcome-attention-bg);border-color:var(--outcome-attention-border);}
+.assessment-insight.insight-neutral{color:var(--outcome-neutral);}
+[class*="st-key-kpi-positive-"] [data-testid="stMetricValue"],.hero-stat.insight-positive .number{color:#39776F!important;}
+[class*="st-key-kpi-negative-"] [data-testid="stMetricValue"],.hero-stat.insight-negative .number{color:#DC2626!important;}
+[class*="st-key-kpi-attention-"] [data-testid="stMetricValue"]{color:#B45309!important;}
+.solar-assessment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 14px;}
+.solar-assessment-card{padding:18px;border:1px solid #d8d5c9;border-radius:16px;background:#fffaf0;color:#475569;overflow-wrap:anywhere;}
+.solar-assessment-card h4{font-size:1.03rem;margin:0 0 8px;color:inherit;}
+.solar-assessment-card p{font-size:.94rem;line-height:1.7;margin:0;color:inherit;}
+.solar-assessment-card.status-positive,.stApp .financial-assessment.status-positive{--status-fg:#39776F;--status-bg:#EAF3EF;--status-border:#B8D5CE;}
+.solar-assessment-card.status-negative,.stApp .financial-assessment.status-negative{--status-fg:#DC2626;--status-bg:#FEE2E2;--status-border:#EF4444;}
+.solar-assessment-card.status-attention,.stApp .financial-assessment.status-attention{--status-fg:#B45309;--status-bg:#FEF3C7;--status-border:#F59E0B;}
+.solar-assessment-card[class*="status-"]:not(.status-neutral),.stApp .recommend-card.financial-assessment{background:var(--status-bg)!important;border:2px solid var(--status-border)!important;border-left-width:6px!important;}
+.solar-assessment-card[class*="status-"]:not(.status-neutral){color:var(--status-fg);border-left-width:4px!important;}
+.stApp .financial-assessment .title,.stApp .financial-assessment .eyebrow{color:var(--status-fg)!important;}
+.stApp .financial-assessment p,.stApp .financial-assessment small{color:#334155;line-height:1.65;}
+.assessment-status-icon{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;border:2px solid currentColor;border-radius:50%;font:700 1rem/1 sans-serif;margin-right:6px;}
+.assessment-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 12px;}
+.assessment-facts span{display:block;font-size:.79rem;color:#475569;}
+.assessment-facts strong{display:block;font-size:1.12rem;color:var(--status-fg);margin-top:4px;}
+.stApp .financial-assessment .assessment-details{font-size:.86rem;margin:8px 0;}
+.stApp .financial-assessment .assessment-next{margin:10px 0;}
+@media(max-width:900px){.solar-assessment-grid{grid-template-columns:1fr;}.assessment-facts{grid-template-columns:1fr;gap:8px;}}
+
+/* Darker equivalent red for small text on the light-red outcome background. */
+.assessment-insight.insight-negative,.solar-assessment-card.status-negative p,.solar-assessment-card.status-negative h4,.stApp .financial-assessment.status-negative .assessment-facts strong{color:#B91C1C!important;}
+
+/* Unified graph interpretations: one cream panel, quiet internal grid. */
+.key-insights{background:#fffaf0;border:1px solid #e3d9c3;border-radius:17px;padding:19px 22px;margin:14px 0 8px;overflow-wrap:anywhere;}
+.key-insights>h4{margin:0 0 14px;font-family:var(--display);font-size:1.15rem;color:#45463d;}
+.key-insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:16px;}
+.key-insight-item{min-width:0;background:transparent;border:0;box-shadow:none;padding:0;}
+.key-insight-item h5{font-family:var(--body);font-size:.92rem;line-height:1.4;font-weight:700;margin:0 0 7px;color:#475569;}
+.key-insight-item p{font-size:.94rem;line-height:1.7;color:#475569;margin:0;}
+.key-insight-item.tone-positive h5{color:#39776F;}
+.key-insight-item.tone-negative h5{color:#B91C1C;}
+.key-insight-item.tone-attention h5{color:#B45309;}
+.key-insights-note{border-top:1px solid #e4dccb;margin-top:15px;padding-top:12px;font-size:.81rem;line-height:1.65;color:#64716d;}
+.stApp .financial-assessment.status-positive .assessment-status-icon{border-color:#6FA8A1;color:#39776F;}
+@media(max-width:800px){.key-insights-grid{grid-template-columns:1fr;row-gap:16px;}.key-insights{padding:16px 18px;}.key-insights-grid .key-insight-item+.key-insight-item{border-top:1px solid #e9e2d3;padding-top:13px;}}
+
+/* One connected explanation immediately below each chart. */
+.graph-explanation{background:#fffaf0;border:1px solid #e3d9c3;border-radius:17px;padding:19px 22px;margin:14px 0 8px;color:#475569;overflow-wrap:anywhere;}
+.graph-explanation>h4{margin:0 0 12px;font-family:var(--display);font-size:1.15rem;color:#45463d;}
+.graph-explanation>p{margin:0 0 11px;font-size:.94rem;line-height:1.75;color:#475569;max-width:none;}
+.graph-explanation>p:last-child{margin-bottom:0;}
+.graph-explanation strong{font-weight:750;}
+.graph-explanation.tone-negative{border-left:4px solid #EF4444;}
+.graph-explanation.tone-negative strong{color:#B91C1C;}
+.graph-explanation.tone-attention{border-left:4px solid #F59E0B;}
+.graph-explanation-note{border-top:1px solid #e4dccb;margin-top:13px;padding-top:11px;font-size:.8rem;line-height:1.65;color:#64716d;}
+@media(max-width:800px){.graph-explanation{padding:16px 18px;}}

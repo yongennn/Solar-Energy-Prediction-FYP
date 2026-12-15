@@ -1,0 +1,9 @@
+site_id,representative_year,mean_monthly_relative_deviation,selection_rule
+alor_setar,2008,0.04144732516185401,minimum mean relative deviation from historical average of 12 monthly totals
+george_town,2012,0.03794123513565172,minimum mean relative deviation from historical average of 12 monthly totals
+ipoh,2012,0.04155210344936892,minimum mean relative deviation from historical average of 12 monthly totals
+johor_bahru,2009,0.03632897666319554,minimum mean relative deviation from historical average of 12 monthly totals
+kota_bharu,2018,0.036193203615029444,minimum mean relative deviation from historical average of 12 monthly totals
+kuala_lumpur,2012,0.031636626743169534,minimum mean relative deviation from historical average of 12 monthly totals
+kuantan,2008,0.02814368013477804,minimum mean relative deviation from historical average of 12 monthly totals
+melaka,2012,0.0314179652851451,minimum mean relative deviation from historical average of 12 monthly totals

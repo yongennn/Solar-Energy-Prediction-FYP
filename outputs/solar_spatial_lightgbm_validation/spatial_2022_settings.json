@@ -1,0 +1,45 @@
+{
+  "RF_PARAMS": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "CB_PARAMS": {
+    "depth": 7,
+    "learning_rate": 0.09122809840940758,
+    "l2_leaf_reg": 1.780922450599687,
+    "random_strength": 1.0284688768272232,
+    "iterations": 283
+  },
+  "LGB_PARAMS": {
+    "num_leaves": 16,
+    "max_depth": 10,
+    "learning_rate": 0.031798011488809175,
+    "min_child_samples": 65,
+    "subsample": 0.8279277690223528,
+    "colsample_bytree": 0.8800170052944527,
+    "reg_lambda": 3.7569262495760847,
+    "subsample_freq": 1,
+    "n_estimators": 765
+  },
+  "spatial_eval_sample_rows": null,
+  "dataset_file_size": 36216336,
+  "dataset_mtime_ns": 1794223486553990600,
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "seed": 42,
+  "year_train": "2005-2021",
+  "year_holdout": 2022
+}

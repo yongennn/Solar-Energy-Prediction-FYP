@@ -1,0 +1,149 @@
+{
+  "study": "Peninsular Malaysia CatBoost monthly/annual historical-weather ML scenario analysis",
+  "created_local": "2026-11-10T00:32:43.186842+08:00",
+  "model_v2_path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_catboost_v2\\solar_catboost_v2_multilocation.joblib",
+  "model_v2_sha256": "498780a6cf114d40f485d426a7c5338d064bc960df79bc8a091ec4be0f3fb7f5",
+  "model_v3_path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\solar_catboost_v3_longhistory_south.joblib",
+  "model_v3_sha256": "0db079fa686e0a7c976dabfe2df7169e6da528e84c8d3562f42d407b3a26c2bb",
+  "historical_years_requested": [
+    2005,
+    2023
+  ],
+  "sites": [
+    {
+      "site_id": "kuala_lumpur",
+      "name": "Kuala Lumpur",
+      "lat": 3.139,
+      "lon": 101.6869,
+      "split": "train"
+    },
+    {
+      "site_id": "george_town",
+      "name": "George Town",
+      "lat": 5.4141,
+      "lon": 100.3288,
+      "split": "train"
+    },
+    {
+      "site_id": "johor_bahru",
+      "name": "Johor Bahru",
+      "lat": 1.4927,
+      "lon": 103.7414,
+      "split": "train"
+    },
+    {
+      "site_id": "ipoh",
+      "name": "Ipoh",
+      "lat": 4.5975,
+      "lon": 101.0901,
+      "split": "train"
+    },
+    {
+      "site_id": "melaka",
+      "name": "Melaka",
+      "lat": 2.1896,
+      "lon": 102.2501,
+      "split": "train"
+    },
+    {
+      "site_id": "alor_setar",
+      "name": "Alor Setar",
+      "lat": 6.1248,
+      "lon": 100.3678,
+      "split": "train"
+    },
+    {
+      "site_id": "kuantan",
+      "name": "Kuantan",
+      "lat": 3.8077,
+      "lon": 103.326,
+      "split": "holdout"
+    },
+    {
+      "site_id": "kota_bharu",
+      "name": "Kota Bharu",
+      "lat": 6.1254,
+      "lon": 102.2381,
+      "split": "holdout"
+    }
+  ],
+  "rows_used": 1332216,
+  "num_complete_site_months": 1816,
+  "num_incomplete_site_months": 8,
+  "num_complete_annual_summaries": 288,
+  "v2_weather_gti_azimuth": 0,
+  "v3_weather_gti_azimuth": 180,
+  "v3_weather_reanalysis_model": "era5",
+  "pvgis_aspect": 0,
+  "training_target": "PVGIS-ERA5 simulated power, not real PV generation",
+  "weather_source": "Open-Meteo archive/reanalysis, not operational issued forecast",
+  "v3_configuration": {
+    "model_name": "CatBoost V3 long-history south-facing GTI candidate",
+    "training_years": [
+      2005,
+      2022
+    ],
+    "validation_year": 2022,
+    "diagnostic_test_year": 2023,
+    "training_site_ids": [
+      "alor_setar",
+      "george_town",
+      "ipoh",
+      "johor_bahru",
+      "kuala_lumpur",
+      "melaka"
+    ],
+    "unseen_test_site_ids": [
+      "kota_bharu",
+      "kuantan"
+    ],
+    "feature_order": [
+      "shortwave_radiation",
+      "global_tilted_irradiance",
+      "temperature_2m",
+      "cloud_cover",
+      "wind_speed_10m",
+      "latitude",
+      "longitude",
+      "hour_sin",
+      "hour_cos",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "south_gti_open_meteo_azimuth": 180,
+    "v3_weather_model": "era5",
+    "pvgis_aspect": 0,
+    "pv_panel_tilt_degrees": 10.0,
+    "pv_system_loss_percent": 14.0,
+    "target": "PVGIS-ERA5 simulated 1kWp hourly P (W/kWp)",
+    "historical_weather": "Open-Meteo reanalysis; not issued weather forecast",
+    "parameters": {
+      "depth": 9,
+      "learning_rate": 0.04659842089430188,
+      "l2_leaf_reg": 5.7417340547042315,
+      "random_strength": 1.2435269913447151,
+      "iterations": 1465
+    },
+    "optuna_completed_trials": 35,
+    "validation_2022_metrics": {
+      "evaluation": "V3_2022_validation",
+      "hours": 52560,
+      "hourly_mae_w_per_kwp": 8.83611293294976,
+      "hourly_rmse_w_per_kwp": 18.978837499047383,
+      "hourly_r2": 0.9917042602773968,
+      "complete_months": 72,
+      "monthly_mae_kwh_per_kwp": 0.996390641124639,
+      "monthly_mean_bias_kwh_per_kwp": 0.24211039100875353,
+      "monthly_wape_pct": 0.9063192185443675,
+      "complete_years": 6,
+      "annual_mae_kwh_per_kwp": 5.175762280919078,
+      "annual_bias_kwh_per_kwp": 2.905324692105031
+    },
+    "source_v2_sha256": "498780a6cf114d40f485d426a7c5338d064bc960df79bc8a091ec4be0f3fb7f5",
+    "real_pv_measured_validation": false
+  },
+  "dashboard_generation": "CatBoost hourly predictions only (not PVGIS totals)",
+  "heldout_test_limitation": "2023 previously inspected in broader V2 project; diagnostic not pristine blind",
+  "long_term_forecast_claim": false,
+  "measured_rooftop_validation": false
+}

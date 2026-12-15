@@ -1,0 +1,142 @@
+{
+  "study": "Hinata Solar Geometry-Enhanced Extra Trees controlled comparison",
+  "research_question": "Can geometry-enhanced standalone ET improve PVGIS generation estimation vs RF?",
+  "rf_literature": "https://doi.org/10.1016/j.energy.2023.127807",
+  "source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_size": 36216336,
+  "source_mtime_ns": 1794223486553990600,
+  "run_id": "ebcbeb96d786",
+  "selection_years": [
+    2018,
+    2019
+  ],
+  "selection_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "ipoh"
+  ],
+  "confirmation_years": [
+    2020,
+    2021
+  ],
+  "confirmation_sites": [
+    "johor_bahru",
+    "melaka",
+    "alor_setar"
+  ],
+  "protocol": "each spatial fold trains ONLY on previous years from other five seen locations",
+  "selection_train_max_rows": 70000,
+  "confirmation_train_max_rows": 100000,
+  "selection_score_weights": {
+    "Hourly_MAE": 0.4,
+    "Hourly_RMSE": 0.2,
+    "Monthly_MAE": 0.25,
+    "Annual_MAE": 0.15
+  },
+  "model_reference": "RF_Original (Scott et al inspired local RF reimplementation)",
+  "rf_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "original_ET_params": {
+    "n_estimators": 100,
+    "max_depth": 18,
+    "min_samples_leaf": 3,
+    "max_features": 0.8
+  },
+  "ET_candidate_grid": [
+    {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_leaf": 3,
+      "max_features": 0.8
+    },
+    {
+      "n_estimators": 160,
+      "max_depth": 22,
+      "min_samples_leaf": 4,
+      "max_features": 0.7
+    },
+    {
+      "n_estimators": 180,
+      "max_depth": 26,
+      "min_samples_leaf": 2,
+      "max_features": 0.7
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": 24,
+      "min_samples_leaf": 3,
+      "max_features": 0.85
+    },
+    {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 4,
+      "max_features": 1.0
+    }
+  ],
+  "best_selected_ET_config": 1,
+  "best_selected_ET_params": {
+    "n_estimators": 160,
+    "max_depth": 22,
+    "min_samples_leaf": 4,
+    "max_features": 0.7
+  },
+  "best_ET_selection_relative_score": 1.0481307004459963,
+  "features_original": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "features_added": [
+    "solar_cos_zenith",
+    "solar_elevation_deg",
+    "solar_cos_incidence_south10",
+    "solar_toa_tilt_wm2",
+    "gti_x_cos_zenith",
+    "gti_x_cos_incidence",
+    "gti_x_temp25",
+    "gti_x_clear_cloud_fraction"
+  ],
+  "geometry": "NOAA-style approximation: local Asia/Kuala_Lumpur UTC+8, 10 degree south-facing surface; no rooftop shading modeled",
+  "original_features_exogenous": true,
+  "target": "PVGIS simulated hourly W/kWp",
+  "goal_R2": 0.995,
+  "goal_MAE_reduction_pct": 5.0,
+  "trained_model_paths": {
+    "RF_Original": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_geometry_et_vs_rf\\rf_original_2005_2022_ebcbeb96d786.joblib",
+    "RF_Geometry": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_geometry_et_vs_rf\\rf_geometry_2005_2022_ebcbeb96d786.joblib",
+    "ET_Original": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_geometry_et_vs_rf\\et_original_2005_2022_ebcbeb96d786.joblib",
+    "ET_Geometry_Selected": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_geometry_et_vs_rf\\et_geometry_selected_2005_2022_ebcbeb96d786.joblib"
+  },
+  "2023_diagnostic_available": true,
+  "2023_is_pristine": false,
+  "2022_is_pristine": false,
+  "limitations": [
+    "PVGIS simulated reference is not measured rooftop production",
+    "Earlier research had inspected portions of selection and confirmation years",
+    "2023 previously viewed; no tuning based on 2023 result",
+    "Only two completely excluded geographical locations (Kuantan/Kota Bharu)",
+    "Solar geometry approximation rather than PVGIS solar-position physics",
+    "Hourly R2 includes night-time hours with near-zero solar generation",
+    "Selection/confirmation leave-one-location-out models differ from full six-site final deployment",
+    "Model metrics alone do not establish residential bill accuracy"
+  ],
+  "software": {
+    "python": "3.12.2",
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0"
+  }
+}

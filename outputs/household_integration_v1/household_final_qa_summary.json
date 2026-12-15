@@ -1,0 +1,18 @@
+{
+  "notebook": "11ABC_Integrated_Household_Forecast_and_Hourly_Pipeline",
+  "frozen_household_models_loaded": true,
+  "model_retraining": false,
+  "monthly_history_modes": [
+    1,
+    6,
+    12
+  ],
+  "monthly_forecast_horizon": 12,
+  "profile_weights": 168,
+  "profile_source": "original_06B_archived_population_shape",
+  "all_monthly_hourly_energy_checks_passed": true,
+  "example_last_bill_month": "2026-10",
+  "demo_input_notice": "Example monthly bills are synthetic and illustrative; not actual measured user demand",
+  "time_basis": "local clock; intended for future direct alignment with Solar 10ABC time_local",
+  "hourly_interpretation": "estimated Ausgrid population allocation, not ML hourly prediction"
+}

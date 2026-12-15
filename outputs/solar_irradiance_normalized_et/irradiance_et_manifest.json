@@ -1,0 +1,106 @@
+{
+  "title": "Hinata Solar irradiance-normalized Extra Trees vs Random Forest",
+  "research_question": "Can normalized solar power or daylight weighting outperform standalone RF?",
+  "literature_rf": "https://doi.org/10.1016/j.energy.2023.127807",
+  "paper_comparison_type": "Local RF reimplementation using author dataset, not copied paper result",
+  "source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_bytes": 36216336,
+  "source_mtime_ns": 1794223486553990600,
+  "run_id": "4a66357490a4",
+  "target": "pvgis_reference_w_per_kwp",
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "select_years": [
+    2018,
+    2019
+  ],
+  "select_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "ipoh"
+  ],
+  "confirm_years": [
+    2020,
+    2021
+  ],
+  "confirm_sites": [
+    "johor_bahru",
+    "melaka",
+    "alor_setar"
+  ],
+  "protocol": "train on only other 5 seen sites, years strictly before held-out year",
+  "selection_train_sample_max": 65000,
+  "confirmation_train_sample_max": 100000,
+  "final_fit_rows_max": null,
+  "methods": [
+    "RF_Original",
+    "ET_Original",
+    "ET_DaylightWeighted",
+    "ET_Norm25",
+    "ET_Norm75",
+    "ET_Norm25_DaylightWeighted"
+  ],
+  "RF_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "ET_params": {
+    "n_estimators": 100,
+    "max_depth": 18,
+    "min_samples_leaf": 3,
+    "max_features": 0.8
+  },
+  "normalized_method": "For GTI>10, fit y/(GTI+25 or +75) then reconstruct with test-hour GTI",
+  "daylight_weighting": "ET direct: sample_weight 1+2*(GTI>=50); ET Norm25 variant: 1+2*min(GTI/500,1)",
+  "postprocessing": "Clip 0..1200 W/kWp; GTI<=1 => 0, same for every model",
+  "score_weights": {
+    "Hourly_MAE": 0.2,
+    "Hourly_RMSE": 0.2,
+    "Daylight_MAE": 0.25,
+    "Monthly_MAE": 0.2,
+    "Annual_MAE": 0.15
+  },
+  "frozen_selected_method": "ET_Norm75",
+  "selected_validation_relative_score": 1.0418521078950072,
+  "target_hourly_R2": 0.995,
+  "selection_metrics_csv": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_irradiance_normalized_et\\irradiance_selection_2018_2019.csv",
+  "confirmation_metrics_csv": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_irradiance_normalized_et\\irradiance_confirmation_2020_2021.csv",
+  "final_model_paths": {
+    "RF_Original": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_irradiance_normalized_et\\rf_original_2005_2022_4a66357490a4.joblib",
+    "ET_Original": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_irradiance_normalized_et\\et_original_2005_2022_4a66357490a4.joblib",
+    "ET_Norm75": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_irradiance_normalized_et\\et_norm75_2005_2022_4a66357490a4.joblib"
+  },
+  "2023_evaluation_completed": true,
+  "2023_is_pristine": false,
+  "2020_2021_fully_pristine": false,
+  "limitations": [
+    "PVGIS is a simulation target rather than real rooftop generation",
+    "Prior FYP experiments viewed 2018-2023 data: all comparisons are exploratory",
+    "The selected model is frozen before running the retrospective 2023 block in this notebook",
+    "Only eight Malaysian locations; six seen sites and two excluded sites",
+    "Higher hourly R² does not imply more accurate annual solar energy or household bills",
+    "Normalized ET target is a statistical transformation, not measured PV conversion efficiency",
+    "Normalized model prediction requires inverse-transform with test-hour GTI",
+    "Selection/confirmation leave-site-out models differ from final six-site fitted model",
+    "No evidence of future-weather forecasting performance"
+  ],
+  "software": {
+    "python": "3.12.2",
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0"
+  }
+}

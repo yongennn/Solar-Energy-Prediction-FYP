@@ -1,0 +1,94 @@
+{
+  "title": "Hinata — RF baseline vs original CatBoost V3, tuned CatBoost and alternative XGBoost",
+  "literature_rf": "https://doi.org/10.1016/j.energy.2023.127807",
+  "selection": "2022 seen-site validation only; all challengers are trained on same 2005–2021 site-year sample",
+  "final_training": "2005–2022 seen-site full history",
+  "diagnostic": "2023 seen/unseen previously examined; NOT pristine",
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "seen_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru",
+    "ipoh",
+    "melaka",
+    "alor_setar"
+  ],
+  "unseen_sites": [
+    "kuantan",
+    "kota_bharu"
+  ],
+  "tune_sample_rows": 250000,
+  "full_fit_rows": 946602,
+  "catboost_trial_count": 12,
+  "xgboost_trial_count": 12,
+  "catboost_selected_params": {
+    "iterations": 582,
+    "depth": 9,
+    "learning_rate": 0.08356994542044557,
+    "l2_leaf_reg": 5.642603516214702,
+    "random_strength": 0.31203728088487304
+  },
+  "xgboost_selected_params": {
+    "n_estimators": 133,
+    "max_depth": 9,
+    "learning_rate": 0.08356994542044557,
+    "min_child_weight": 8,
+    "subsample": 0.7468055921327309,
+    "colsample_bytree": 0.7467983561008608,
+    "reg_lambda": 1.1827984898153756
+  },
+  "catboost_2022_score": 0.04441643547229335,
+  "xgboost_2022_score": 0.04447415985769623,
+  "input_files": [
+    {
+      "path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+      "size_bytes": 36216336,
+      "modified_ns": 1794223486553990600
+    },
+    {
+      "path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\solar_catboost_v3_longhistory_south.joblib",
+      "size_bytes": 12165576,
+      "modified_ns": 1794241383457684100
+    },
+    {
+      "path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\catboost_v3_training_config.json",
+      "size_bytes": 1852,
+      "modified_ns": 1794241383469019200
+    },
+    {
+      "path": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\paper_best_model_comparison\\solar_rf_catboost_2023_hourly_predictions.csv",
+      "size_bytes": 4915417,
+      "modified_ns": 1795086990823529100
+    }
+  ],
+  "output_models": [
+    "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_rf_challengers\\catboost_v4_candidate_2005_2022.joblib",
+    "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_rf_challengers\\xgboost_candidate_2005_2022.joblib"
+  ],
+  "software": {
+    "python": "3.12.2",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0",
+    "catboost": "1.2.10",
+    "xgboost": "3.4.1",
+    "optuna": "5.0.0"
+  },
+  "limitations": [
+    "PVGIS target is simulated, not measured household PV",
+    "2023 diagnostic previously viewed, so not pristine untouched test",
+    "Unseen complete-year annual metrics have only two sites",
+    "Model candidates are not demonstrated to generalize to actual Malaysian rooftops"
+  ]
+}

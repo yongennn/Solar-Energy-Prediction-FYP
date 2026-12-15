@@ -1,0 +1,4 @@
+history_months,forecast_months,hourly_rows,12_month_total_kWh,max_monthly_allocation_difference_kWh,all_months_energy_conserved,timestamps_unique
+1,12,8760,5066.647167722511,1.1368683772161603e-13,True,True
+6,12,8760,5482.184593707604,1.1368683772161603e-13,True,True
+12,12,8760,5021.125426086924,5.684341886080802e-14,True,True

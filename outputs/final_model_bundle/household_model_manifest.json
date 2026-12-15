@@ -1,0 +1,93 @@
+{
+  "name": "History-Adaptive Household Demand Forecasting Framework",
+  "models": {
+    "1": {
+      "algorithm": "HistGB",
+      "features": [
+        "lag1",
+        "month_sin",
+        "month_cos",
+        "days_in_month"
+      ],
+      "annual_anchor_weight": 0.0,
+      "path": "outputs/final_model_bundle/household_histgb_1m_06B_repro_80ae5724af81.joblib",
+      "params": {
+        "max_iter": 130,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1,
+        "random_state": 42
+      }
+    },
+    "6": {
+      "algorithm": "ExtraTrees",
+      "features": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag4",
+        "lag5",
+        "lag6",
+        "month_sin",
+        "month_cos",
+        "days_in_month"
+      ],
+      "annual_anchor_weight": 0.8,
+      "path": "outputs/final_model_bundle/household_extratrees_6m_06B_repro_80ae5724af81.joblib",
+      "params": {
+        "n_estimators": 180,
+        "min_samples_leaf": 6,
+        "n_jobs": -1,
+        "random_state": 42
+      }
+    },
+    "12": {
+      "algorithm": "ExtraTrees",
+      "features": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag4",
+        "lag5",
+        "lag6",
+        "lag7",
+        "lag8",
+        "lag9",
+        "lag10",
+        "lag11",
+        "lag12",
+        "month_sin",
+        "month_cos",
+        "days_in_month"
+      ],
+      "annual_anchor_weight": 0.0,
+      "path": "outputs/final_model_bundle/household_extratrees_12m_06B_repro_80ae5724af81.joblib",
+      "params": {
+        "n_estimators": 180,
+        "min_samples_leaf": 6,
+        "n_jobs": -1,
+        "random_state": 42
+      }
+    }
+  },
+  "forecast_horizon_months": 12,
+  "input_history_lengths": [
+    1,
+    6,
+    12
+  ],
+  "input_units": "monthly kWh from consecutive complete calendar months",
+  "output_units": "predicted monthly kWh",
+  "monthly_forecasting_method": "recursive, no future actual demand as lag inputs",
+  "six_month_annual_anchor": "0.8 * scaled-12-month-vector + 0.2 * raw-ET-vector; annual target is 12 * mean(original six bills)",
+  "source_notebooks": [
+    "06B_Ausgrid_Monthly_Input_Next12_Forecast",
+    "06C_Ausgrid_Next12_Annual_Anchoring_Analysis"
+  ],
+  "training_split": "2011-07 to 2012-06; 06B development households only; 12 lags valid",
+  "export_training_rows": 2716,
+  "development_households": 228,
+  "evaluation_origin": "2012-07-01",
+  "fingerprint": "80ae5724af81",
+  "refit_to_all_data": false,
+  "note": "This export retains 06B backtest training conditions. Future refit on more data would create a new model version."
+}

@@ -1,0 +1,7 @@
+site,model,MAE
+alor_setar,LightGBM_Spatial,10.555756747978872
+george_town,LightGBM_Spatial,9.624696551189045
+ipoh,RF_Spatial_2021,11.909183729965376
+johor_bahru,RF_Spatial_2021,10.481910951019213
+kuala_lumpur,LightGBM_Spatial,7.887053076225568
+melaka,RF_Spatial_2021,10.438741623149546

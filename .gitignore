@@ -1,0 +1,36 @@
+# Generated files: retain locally, exclude from submission commits.
+__pycache__/
+*.py[cod]
+.cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+.env.*
+.streamlit/secrets.toml
+*.log
+*.tmp
+*.bak
+*.zip
+*.duckdb
+*.duckdb.*
+*.sqlite
+*.sqlite3
+*.pkl
+outputs/**/checkpoints/
+outputs/**/cache_*/
+outputs/**/tuning_cache_*/
+outputs/**/raw_api_cache/
+# Research candidate binaries remain on disk; only the five deployed models ship.
+*.joblib
+!outputs/solar_et_tuning_v2/rf_34facc1e45cd.joblib
+!outputs/solar_et_tuning_v2/et_35e8001b02c4.joblib
+!outputs/final_model_bundle/household_histgb_1m_06B_repro_80ae5724af81.joblib
+!outputs/final_model_bundle/household_extratrees_6m_06B_repro_80ae5724af81.joblib
+!outputs/final_model_bundle/household_extratrees_12m_06B_repro_80ae5724af81.joblib
+
+# Rebuildable data staging chunks and optimisation databases.
+*.db
+outputs/ausgrid/_staging_parquet/
+outputs/malaysia_solar_fullhistory_v3/processed_site_chunks/

@@ -1,0 +1,10 @@
+feature,matched_hours,mean_absolute_difference,maximum_absolute_difference
+shortwave_radiation,8760,0.0,0.0
+global_tilted_irradiance,8760,0.0,0.0
+temperature_2m,8760,0.0,0.0
+cloud_cover,8760,0.0,0.0
+wind_speed_10m,8760,0.0,0.0
+hour_sin,8760,0.0,0.0
+hour_cos,8760,0.0,0.0
+doy_sin,8760,0.0,0.0
+doy_cos,8760,0.0,0.0

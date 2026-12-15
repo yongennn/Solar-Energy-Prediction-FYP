@@ -1,0 +1,34 @@
+{
+  "model_name": "Random Forest\u2013Extra Trees Weighted Ensemble",
+  "extra_trees_weight": 0.25,
+  "random_forest_weight": 0.75,
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "models": {
+    "rf": "outputs/solar_et_tuning_v2/rf_34facc1e45cd.joblib",
+    "et": "outputs/solar_et_tuning_v2/et_35e8001b02c4.joblib"
+  },
+  "postprocessing": {
+    "clip_w_per_kwp": [
+      0,
+      1200
+    ],
+    "zero_output_when_GTI_le_1": true
+  },
+  "train_period": "2005-2022, six seen locations",
+  "reference_validation": "2020-2021 temporal-spatial folds",
+  "target_unit": "W/kWp (PVGIS-simulated)",
+  "source_notebook": "Hinata_Solar_ExtraTrees_Tuning_Ensemble_V2",
+  "model_retrained_in_this_notebook": false
+}

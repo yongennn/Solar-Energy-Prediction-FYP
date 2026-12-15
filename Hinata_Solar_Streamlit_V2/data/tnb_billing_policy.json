@@ -1,0 +1,33 @@
+{
+  "version": "rp4-atap-2026-11-27",
+  "checked_on": "2026-11-27",
+  "tariff_valid_from": "2025-07-01",
+  "tariff_valid_until": "2027-12-31",
+  "sources": {
+    "rates": "https://myenergystats.st.gov.my/documents/d/guest/tariff-tnb-pdf-1?download=tariff.pdf",
+    "hours_and_named_holidays": "https://www.mytnb.com.my/tariff",
+    "tnb_hours": "https://www.tnb.com.my/sustainability/esg-stories-time-of-use-smart-energy-management",
+    "holiday_dates_2026": "https://sabah.gov.my/public-holidays",
+    "holiday_dates_2027": "https://www.sabah.gov.my/gazette/docs/003229.pdf",
+    "islamic_dates_2027": "https://www.e-solat.gov.my/portalassets/files/Tarikh%20Penting%20Islam2027.pdf",
+    "atap": "https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf",
+    "contract": "https://www.seda.gov.my/reportal/wp-content/uploads/2026/04/Solar-ATAP-Contract_Complete-v1.1.pdf"
+  },
+  "calendar_scope": "15 named TNB holidays, actual dates only. State-specific, replacement and additional holidays are not assumed to be TNB-designated days. Their treatment remains unverified. Islamic dates are subject to official proclamation.",
+  "holidays": {
+    "2026": {
+      "2026-01-01":"New Year", "2026-02-17":"Chinese New Year 1", "2026-02-18":"Chinese New Year 2",
+      "2026-03-21":"Aidilfitri 1", "2026-03-22":"Aidilfitri 2", "2026-05-01":"Labour Day",
+      "2026-05-27":"Aidiladha", "2026-05-31":"Wesak", "2026-06-01":"Agong Birthday",
+      "2026-06-17":"Awal Muharram", "2026-08-25":"Maulidur Rasul", "2026-08-31":"National Day",
+      "2026-09-16":"Malaysia Day", "2026-11-08":"Deepavali", "2026-12-25":"Christmas"
+    },
+    "2027": {
+      "2027-01-01":"New Year", "2027-02-06":"Chinese New Year 1", "2027-02-07":"Chinese New Year 2",
+      "2027-03-10":"Aidilfitri 1", "2027-03-11":"Aidilfitri 2", "2027-05-01":"Labour Day",
+      "2027-05-17":"Aidiladha", "2027-05-20":"Wesak", "2027-06-06":"Awal Muharram",
+      "2027-06-07":"Agong Birthday", "2027-08-15":"Maulidur Rasul", "2027-08-31":"National Day",
+      "2027-09-16":"Malaysia Day", "2027-10-28":"Deepavali", "2027-12-25":"Christmas"
+    }
+  }
+}

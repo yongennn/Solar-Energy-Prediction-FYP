@@ -1,0 +1,32 @@
+{
+  "stage": "12ABCD",
+  "status": "PASSED - local execution",
+  "site_id": "kuala_lumpur",
+  "household_history_months": 12,
+  "pv_capacity_kwp": 4.0,
+  "demand_multiplier": 1.0,
+  "solar_analogue_year": 2023,
+  "household_forecast_start_month": "2026-11-01",
+  "household_forecast_end_month": "2027-10-01",
+  "hours": 8760,
+  "scenarios": 30,
+  "solar_weather_basis": "Historical ERA5 weather analogue; NOT a future 12-month forecast",
+  "household_hourly_basis": "Ausgrid-derived weekday x hour profile; NOT direct hourly ML forecasts",
+  "storage": "no battery",
+  "solar_export_credit_RM": 0,
+  "tariff": "TNB Domestic General base components + EEI, excluding AFA/SST/KWTBB",
+  "tariff_reference": "https://myenergystats.st.gov.my/documents/d/guest/tariff-tnb-pdf-1",
+  "tariff_temporary_800kWh": "September through December 2026 only; 2027 modeled with standard 600kWh threshold",
+  "model_retrained": false,
+  "total_hourly_demand_kWh": 5021.125426086925,
+  "total_analogue_solar_kWh": 5339.3608321417905,
+  "total_grid_import_kWh": 2990.025974594989,
+  "indicative_base_charge_savings_RM": 859.4870499246649,
+  "near_term_matching_status": "PARTIAL_HORIZON_ONLY",
+  "paths": {
+    "hourly_energy_balance": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\energy_analysis_v1\\kuala_lumpur\\12m_history\\hourly_energy_balance.csv",
+    "monthly_energy_analysis": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\energy_analysis_v1\\kuala_lumpur\\12m_history\\monthly_energy_analysis.csv",
+    "scenario_comparison": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\energy_analysis_v1\\kuala_lumpur\\12m_history\\scenario_comparison.csv",
+    "near_term_partial_matching": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\energy_analysis_v1\\kuala_lumpur\\12m_history\\near_term_partial_matching.csv"
+  }
+}

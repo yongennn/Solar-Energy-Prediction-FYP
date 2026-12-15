@@ -1,0 +1,44 @@
+{
+  "selected_ET": "ExtraTrees_Optuna_V3",
+  "selected_ET_params": {
+    "n_estimators": 400,
+    "max_depth": 12,
+    "min_samples_split": 7,
+    "min_samples_leaf": 4,
+    "max_features": 0.7,
+    "bootstrap": false
+  },
+  "optuna_best_params": {
+    "n_estimators": 400,
+    "max_depth": 12,
+    "min_samples_split": 7,
+    "min_samples_leaf": 4,
+    "max_features": 0.7,
+    "bootstrap": false
+  },
+  "RF_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "RF_score": 1.0,
+  "old_ET_score": 1.0511270051033152,
+  "new_ET_score": 1.028980264213752,
+  "selection_basis": "2020-2021 historical spatial validation only",
+  "2023_used_for_selection": false,
+  "source_fingerprint": "223e3efa4d8c",
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ]
+}

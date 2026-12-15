@@ -1,0 +1,62 @@
+{
+  "title": "Extra Trees candidate vs same-data RF baseline",
+  "literature_reference": "https://doi.org/10.1016/j.energy.2023.127807",
+  "methodology": "Local reimplementation with 11 matched features, not original paper metrics",
+  "source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_bytes": 36216336,
+  "source_mtime_ns": 1794223486553990600,
+  "run_hash": "0132ad48294679",
+  "train": "2005-2022; six SEEN sites; target PVGIS simulated W/kWp",
+  "diagnostic": "2023, seen + unseen; RETROSPECTIVE, not pristine",
+  "excluded_entirely_from_fitting": [
+    "kuantan",
+    "kota_bharu"
+  ],
+  "train_rows": 946602,
+  "training_subsampled": false,
+  "features_in_order": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "seed": 42,
+  "jobs": 4,
+  "ET_params": {
+    "n_estimators": 100,
+    "max_depth": 18,
+    "min_samples_leaf": 3,
+    "max_features": 0.8
+  },
+  "RF_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "postprocessing": "clip prediction 0..1200 W/kWp; GTI <=1 W/m2 => 0",
+  "extratrees_candidate_model": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_extratrees_final_candidate\\extratrees_solar_2005_2022_0132ad48294679.joblib",
+  "matched_rf_model": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_extratrees_final_candidate\\rf_matched_baseline_2005_2022_0132ad48294679.joblib",
+  "frozen_catboost_loaded": true,
+  "software": {
+    "python": "3.12.2",
+    "numpy": "2.4.0",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.0"
+  },
+  "limitations": [
+    "PVGIS simulation is the reference, not measured rooftop power.",
+    "2023 and 2022 were inspected in earlier iterations, so findings are exploratory.",
+    "Solar irradiance/weather inputs are historical; calendar-future forecasting is not validated.",
+    "Unseen Kuantan/Kota Bharu exclude all their PVGIS targets from training, but contain only two sites.",
+    "Monthly/annual aggregate comparisons do not directly measure household cost errors.",
+    "ET candidate is not automatically integrated into the Streamlit app."
+  ]
+}

@@ -1,0 +1,2 @@
+period_start,site_id,observed_hours,solar_generation_kWh,pv_capacity_kwp,expected_hours,coverage_ratio,complete_period
+2026-11-01,kuala_lumpur,152,86.24876116615347,4.0,720,0.2111111111111111,False

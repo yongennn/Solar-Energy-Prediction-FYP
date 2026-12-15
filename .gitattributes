@@ -1,0 +1,2 @@
+# Preserve binary models using Git Large File Storage.
+*.joblib filter=lfs diff=lfs merge=lfs -text

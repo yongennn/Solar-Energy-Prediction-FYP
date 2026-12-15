@@ -1,0 +1,4 @@
+stage,status
+10A — Historical weather,PASS
+10B — Historical Solar RF–ET + energy QA,PASS
+10C — Forecast weather + Solar pipeline,PASS (pipeline only; accuracy not validated)

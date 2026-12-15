@@ -1,0 +1,5 @@
+model,folds_with_lowest_hourly_MAE
+Linear Regression (LR),2
+Random Forest (RF),0
+XGBoost,2
+Extra Trees (ET),2

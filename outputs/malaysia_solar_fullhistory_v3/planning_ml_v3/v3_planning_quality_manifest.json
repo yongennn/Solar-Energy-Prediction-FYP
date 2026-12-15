@@ -1,0 +1,102 @@
+{
+  "pipeline_version": "stage2-v1.0",
+  "created_utc": "2026-11-09T17:04:26.608205+00:00",
+  "model_type": "Frozen CatBoost V3 \u2014 long-history south-facing weather features",
+  "model_sha256": "0db079fa686e0a7c976dabfe2df7169e6da528e84c8d3562f42d407b3a26c2bb",
+  "source_weather_parquet": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_signature": {
+    "filename": "aligned_fullhistory_weather_and_pvgis_reference.parquet",
+    "size_bytes": 36216336,
+    "modified_ns": 1794223486553990600
+  },
+  "weather_input": "Open-Meteo historical ERA5 reanalysis; not real issued future weather forecasts",
+  "supervised_training_target": "PVGIS-ERA5 simulated 1 kWp hourly PV output",
+  "dashboard_solar_source": "CatBoost V3 per-hour model estimates; NOT PVGIS monthly total",
+  "total_hourly_predictions": 1332216,
+  "previous_v3_inference_parity": {
+    "status": "PASSED",
+    "compared_hours": 1332216,
+    "max_absolute_difference_w_per_kwp": 0.0,
+    "meaning": "Same V3 model + same historical weather reproduce same hourly outputs"
+  },
+  "total_complete_site_months_all_years": 1816,
+  "incomplete_site_months_all_years": 8,
+  "complete_site_years": 144,
+  "historical_range_scored": [
+    2005,
+    2023
+  ],
+  "dashboard_common_complete_year_range": [
+    2006,
+    2023
+  ],
+  "complete_years_per_site": {
+    "alor_setar": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "george_town": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "ipoh": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "johor_bahru": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "kota_bharu": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "kuala_lumpur": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "kuantan": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    },
+    "melaka": {
+      "first": 2006,
+      "last": 2023,
+      "count": 18
+    }
+  },
+  "locations": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru",
+    "ipoh",
+    "melaka",
+    "alor_setar",
+    "kuantan",
+    "kota_bharu"
+  ],
+  "pv_reference_system": {
+    "capacity_base_kwp": 1.0,
+    "panel_tilt_deg": 10,
+    "panel_orientation": "south",
+    "gti_azimuth_open_meteo": 180,
+    "system_loss_pct": 14
+  },
+  "hourly_interval_hours": 1.0,
+  "model_optimization_training_period": "2005\u20132021 at six seen sites",
+  "model_validation_period": "2022 at six seen sites, before final refit",
+  "model_frozen_final_training_period": "2005\u20132022 at six seen sites, after validation",
+  "model_diagnostic_period": "2023, including spatial holdouts (previously inspected)",
+  "measured_real_pv_validation": false,
+  "actual_future_monthly_forecast": false,
+  "historical_percentiles_are_calibrated_prediction_intervals": false,
+  "hourly_grid_balance_guidance": "Use complete, continuous site-year hourly ML scenarios; do not subtract total monthly energy directly",
+  "output_hourly_parquet": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\planning_ml_v3\\v3_dashboard_hourly_ml_solar_all_2005_2023.parquet"
+}

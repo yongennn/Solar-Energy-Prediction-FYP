@@ -1,0 +1,31 @@
+{
+  "type": "supplementary retrospective initial comparison (not a historical experiment-order claim)",
+  "source": "c:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\ausgrid_qa_v2\\ausgrid_hourly_model_ready_v2.parquet",
+  "eligible_file": "c:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\ausgrid_qa_v2\\eligible_customer_ids_v2.csv",
+  "algorithms": [
+    "Linear Regression (LR)",
+    "Random Forest (RF)",
+    "XGBoost",
+    "Extra Trees (ET)"
+  ],
+  "reference": "Historical Mean (Reference Baseline)",
+  "history_options": [
+    1,
+    6,
+    12
+  ],
+  "forecast_origin": "2012-07-01",
+  "forecast_end": "2013-06-01",
+  "train_target_start": "2011-07-01",
+  "train_target_end": "2012-06-01",
+  "random_seed": 42,
+  "min_month_coverage": 0.95,
+  "n_development_homes": 228,
+  "n_test_homes": 57,
+  "n_validation_complete_homes": 211,
+  "n_test_complete_homes": 52,
+  "selection_rule": "Rank four independent algorithms by validation 12-step monthly MAE separately for 1/6/12-month input",
+  "test_rule": "Held-out household test diagnostic only; no model choice based on test",
+  "limitation": "Validation contains future months from development households seen during earlier-month training; retrospective comparative experiment",
+  "no_final_proposed_models_used": true
+}

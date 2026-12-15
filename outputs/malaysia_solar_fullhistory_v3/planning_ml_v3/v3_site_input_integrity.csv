@@ -1,0 +1,9 @@
+site_id,source_hours,first_local_hour,last_local_hour,min_year,max_year,broken_internal_hour_steps,source_role
+alor_setar,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,seen_training_site
+george_town,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,seen_training_site
+ipoh,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,seen_training_site
+johor_bahru,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,seen_training_site
+kota_bharu,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,unseen_spatial_holdout
+kuala_lumpur,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,seen_training_site
+kuantan,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,unseen_spatial_holdout
+melaka,166527,2005-01-01T09:00:00+08:00,2023-12-31T23:00:00+08:00,2005,2023,0,seen_training_site

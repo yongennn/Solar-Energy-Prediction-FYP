@@ -1,0 +1,4 @@
+source,source_rows,quality_field_present,actual_or_blank,non_actual_rows
+Solar home 2010-2011.csv,269735,False,269735,0
+Solar home 2011-2012.csv,270304,True,270204,100
+Solar home 2012-2013.csv,268557,True,268126,431

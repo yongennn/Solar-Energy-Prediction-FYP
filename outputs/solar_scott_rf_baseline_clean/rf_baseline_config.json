@@ -1,0 +1,56 @@
+{
+  "paper": "Scott et al. (2023), doi:10.1016/j.energy.2023.127807",
+  "baseline": "paper-inspired fixed 50-tree, max-50-leaf RandomForestRegressor",
+  "rf_parameters": {
+    "n_estimators": 50,
+    "max_leaf_nodes": 50,
+    "criterion": "squared_error",
+    "random_state": 42,
+    "n_jobs": 4
+  },
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "target": "pvgis_reference_w_per_kwp",
+  "dataset": "c:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "train_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru",
+    "ipoh",
+    "melaka",
+    "alor_setar"
+  ],
+  "unseen_sites": [
+    "kuantan",
+    "kota_bharu"
+  ],
+  "validation_years": [
+    2020,
+    2021
+  ],
+  "validation_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "ipoh"
+  ],
+  "validation_fold_train_rows": 90000,
+  "final_train_rows": 946602,
+  "model_file": "c:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\solar_scott_rf_baseline_clean\\solar_scott_rf_baseline.joblib",
+  "test_2023_already_examined": true,
+  "historical_weather_not_day_ahead": true,
+  "pvgis_target_simulated": true,
+  "paper_fidelity": "50 trees and upper bound 50 leaves guided by paper; squared-error regression and FYP features/splits/post-processing adapted; MRMR not reproduced",
+  "physics_postprocessing_matches_ET_V2": true,
+  "selection_comparison_note": "ET V2 was tuned against an earlier RF with different params. Compare metrics fairly, do not claim original ET selection used this paper RF."
+}

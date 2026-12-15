@@ -1,0 +1,207 @@
+{
+  "model_name": "Malaysia Multi-Location Weather-Based Solar CatBoost V2",
+  "version": "v2_research_prototype",
+  "file": "solar_catboost_v2_multilocation.joblib",
+  "model_type": "CatBoostRegressor",
+  "features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "train_years": [
+    2022,
+    2023
+  ],
+  "data_sources": {
+    "target": "PVGIS-ERA5 seriescalc 1 kWp simulated PV power",
+    "training_weather": "Open-Meteo Historical Weather reanalysis",
+    "live_weather": "Open-Meteo Weather Forecast API"
+  },
+  "outcome": "W of modelled PV power per 1 kWp; hourly average/end-of-hour alignment",
+  "site_splits": {
+    "train": [
+      "kuala_lumpur",
+      "george_town",
+      "johor_bahru",
+      "ipoh",
+      "melaka",
+      "alor_setar"
+    ],
+    "holdout": [
+      "kuantan",
+      "kota_bharu"
+    ]
+  },
+  "temporal_split": {
+    "train_before": "2023-07-01 MYT",
+    "validation": "2023-07-01..2023-09-30 MYT",
+    "diagnostic_test": "2023-10-01 onwards in collected data"
+  },
+  "pv_system": {
+    "capacity_kwp_training": 1,
+    "tilt_degrees": 10.0,
+    "aspect_pvgis_degrees": 0,
+    "loss_pct": 14.0,
+    "mounting": "free"
+  },
+  "best_iterations_selected_on_validation": 292,
+  "validation_results": [
+    {
+      "approach": "Irradiance baseline",
+      "rows": 13248,
+      "MAE_W_per_kWp": 32.97386427257719,
+      "RMSE_W_per_kWp": 69.06875199869779,
+      "R2": 0.8793650389399763,
+      "complete_days": 552,
+      "daily_energy_MAE_kWh_per_kWp": 0.46780568016637364
+    },
+    {
+      "approach": "CatBoost V2",
+      "rows": 13248,
+      "MAE_W_per_kWp": 27.83305666527424,
+      "RMSE_W_per_kWp": 57.958165159749456,
+      "R2": 0.9150547249433346,
+      "complete_days": 552,
+      "daily_energy_MAE_kWh_per_kWp": 0.4227964548537731
+    }
+  ],
+  "heldout_results": [
+    {
+      "split": "test_seen",
+      "approach": "Irradiance baseline",
+      "rows": 13296,
+      "MAE_W_per_kWp": 39.047897214957906,
+      "RMSE_W_per_kWp": 79.8243313645724,
+      "R2": 0.8422289700700949,
+      "complete_days": 552,
+      "daily_energy_MAE_kWh_per_kWp": 0.5238333689732103
+    },
+    {
+      "split": "test_seen",
+      "approach": "CatBoost V2",
+      "rows": 13296,
+      "MAE_W_per_kWp": 34.604730758985504,
+      "RMSE_W_per_kWp": 68.09779883900616,
+      "R2": 0.8851786020283083,
+      "complete_days": 552,
+      "daily_energy_MAE_kWh_per_kWp": 0.5250529880119262
+    },
+    {
+      "split": "test_seen :: alor_setar",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 33.772777030737686,
+      "RMSE_W_per_kWp": 67.52432218987443,
+      "R2": 0.8838349144129963,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.48120296005773355
+    },
+    {
+      "split": "test_seen :: george_town",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 33.48076919648499,
+      "RMSE_W_per_kWp": 68.12511971521654,
+      "R2": 0.8713550439873603,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.4744656633894477
+    },
+    {
+      "split": "test_seen :: ipoh",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 36.70495997448567,
+      "RMSE_W_per_kWp": 70.81320626966736,
+      "R2": 0.8575315108982772,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.5305422491214199
+    },
+    {
+      "split": "test_seen :: johor_bahru",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 36.754128588743576,
+      "RMSE_W_per_kWp": 71.43474387846173,
+      "R2": 0.8879490978808526,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.6014034679541594
+    },
+    {
+      "split": "test_seen :: kuala_lumpur",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 34.158130263105996,
+      "RMSE_W_per_kWp": 67.05001715274933,
+      "R2": 0.8863163246871868,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.5293010640818011
+    },
+    {
+      "split": "test_seen :: melaka",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 32.757619500355105,
+      "RMSE_W_per_kWp": 63.325805178742705,
+      "R2": 0.9130115913770379,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.5334025234669957
+    },
+    {
+      "split": "test_unseen",
+      "approach": "Irradiance baseline",
+      "rows": 4432,
+      "MAE_W_per_kWp": 41.454919820463154,
+      "RMSE_W_per_kWp": 86.81107051278501,
+      "R2": 0.8181865203917669,
+      "complete_days": 184,
+      "daily_energy_MAE_kWh_per_kWp": 0.6066143518331897
+    },
+    {
+      "split": "test_unseen",
+      "approach": "CatBoost V2",
+      "rows": 4432,
+      "MAE_W_per_kWp": 40.60960466328111,
+      "RMSE_W_per_kWp": 78.40069393078997,
+      "R2": 0.851708701387514,
+      "complete_days": 184,
+      "daily_energy_MAE_kWh_per_kWp": 0.6813896178422317
+    },
+    {
+      "split": "test_unseen :: kota_bharu",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 41.72553710547085,
+      "RMSE_W_per_kWp": 80.6682110079844,
+      "R2": 0.8344407163657668,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.6885748440849988
+    },
+    {
+      "split": "test_unseen :: kuantan",
+      "approach": "CatBoost V2",
+      "rows": 2216,
+      "MAE_W_per_kWp": 39.493672221091366,
+      "RMSE_W_per_kWp": 76.06561214129626,
+      "R2": 0.8669199546564252,
+      "complete_days": 92,
+      "daily_energy_MAE_kWh_per_kWp": 0.6742043915994645
+    }
+  ],
+  "deployment_truth": {
+    "measured_pv_validated": false,
+    "day_ahead_weather_forecast_skill_validated": false,
+    "forecast_vs_reanalysis_domain_shift_validated": false,
+    "personal_household_predictions_supported": false,
+    "full_malaysia_rooftop_accuracy_claimed": false,
+    "recommended_use": "research demonstration / scenario estimates only"
+  },
+  "original_frozen_models_untouched": true
+}

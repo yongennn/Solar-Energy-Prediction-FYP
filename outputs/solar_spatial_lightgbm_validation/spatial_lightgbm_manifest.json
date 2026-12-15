@@ -1,0 +1,81 @@
+{
+  "study": "Hinata Solar spatial robustness and LightGBM candidate",
+  "selection_year": 2021,
+  "evaluation_year": 2022,
+  "tuning_protocol": "2005–2020 other-five-site train; 2021 three predeclared spatial holdouts",
+  "evaluation_protocol": "2005–2021 other-five-site train; 2022 six-site leave-one-location-out evaluation",
+  "2023_diagnostic_is_pristine": false,
+  "2022_evaluation_is_pristine": false,
+  "pv_target": "PVGIS simulated watt per kilowatt peak",
+  "seen_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru",
+    "ipoh",
+    "melaka",
+    "alor_setar"
+  ],
+  "unseen_sites_excluded_from_fit": [
+    "kuantan",
+    "kota_bharu"
+  ],
+  "tuning_sites": [
+    "kuala_lumpur",
+    "george_town",
+    "johor_bahru"
+  ],
+  "same_features": [
+    "shortwave_radiation",
+    "global_tilted_irradiance",
+    "temperature_2m",
+    "cloud_cover",
+    "wind_speed_10m",
+    "latitude",
+    "longitude",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "seed": 42,
+  "tuning_sample_max_rows": 100000,
+  "evaluation_train_sample_max_rows": null,
+  "rf_tuned_params": {
+    "n_estimators": 100,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8
+  },
+  "catboost_tuned_params": {
+    "depth": 7,
+    "learning_rate": 0.09122809840940758,
+    "l2_leaf_reg": 1.780922450599687,
+    "random_strength": 1.0284688768272232,
+    "iterations": 283
+  },
+  "lightgbm_tuned_params": {
+    "num_leaves": 16,
+    "max_depth": 10,
+    "learning_rate": 0.031798011488809175,
+    "min_child_samples": 65,
+    "subsample": 0.8279277690223528,
+    "colsample_bytree": 0.8800170052944527,
+    "reg_lambda": 3.7569262495760847,
+    "subsample_freq": 1,
+    "n_estimators": 765
+  },
+  "catboost_completed_trials": 8,
+  "lightgbm_completed_trials": 8,
+  "source": "C:\\Users\\USER\\OneDrive - Asia Pacific University of Technology And Innovation (APU)\\Desktop\\FYP\\outputs\\malaysia_solar_fullhistory_v3\\aligned_fullhistory_weather_and_pvgis_reference.parquet",
+  "source_size_bytes": 36216336,
+  "source_modified_ns": 1794223486553990600,
+  "literature_rf": "https://doi.org/10.1016/j.energy.2023.127807",
+  "limitations": [
+    "Simulated PVGIS target, not measured household PV output",
+    "2022 has been examined in previous work and is not truly untouched",
+    "2023 diagnostics already examined, cannot be used to choose hyperparameters",
+    "Six selected training sites do not represent every Malaysian microclimate",
+    "Leave-one-site-out retraining differs from final model deployed on six seen sites",
+    "Model scoring uses predeclared post-processing (nighttime=0, bound positive output)"
+  ]
+}
