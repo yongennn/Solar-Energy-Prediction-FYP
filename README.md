@@ -1,8 +1,10 @@
 # Residential Solar Energy Prediction and Decision Support Dashboard
 
-Hinata Solar is a Streamlit Final Year Project for residential solar planning in Malaysia. This submission preserves the working application and frozen trained models, alongside its data preparation, model comparison, tuning and validation notebooks.
+Hinata Solar is a Streamlit-based Final Year Project (FYP) developed for residential solar energy planning in Malaysia. The project integrates machine learning-based solar energy and household electricity consumption predictions with an interactive decision support dashboard.
 
-## Download the complete project
+The repository contains the working application, trained prediction models, data preparation workflows, model comparison, tuning and validation notebooks.
+
+## Download the Complete Project
 
 Install [Git LFS](https://git-lfs.com/) before cloning. A normal source ZIP or a clone without LFS model downloads is not sufficient to run predictions.
 
@@ -16,11 +18,11 @@ git lfs fsck
 
 The clone options preserve file line endings and support long Windows paths without changing global Git settings. A short destination path is also recommended on Windows.
 
-Keep this repository structure intact. The dashboard depends on the four pipeline modules at the repository root and the relative paths in `outputs/`.
+Keep the repository structure intact. The dashboard depends on the four pipeline modules at the repository root and the relative paths in `outputs/`.
 
-## Run the dashboard
+## Run the Dashboard
 
-The submission environment uses Python 3.12. Creating a virtual environment is recommended.
+The project uses Python 3.12. Creating a virtual environment is recommended.
 
 ```sh
 python -m venv .venv
@@ -30,60 +32,100 @@ python -m pip install -r requirements-dashboard-lock.txt
 python -B -m streamlit run Hinata_Solar_Streamlit_V2/app.py --server.address 127.0.0.1 --server.port 8505
 ```
 
-The existing `Hinata_Solar_Streamlit_V2/requirements.txt` remains unchanged. `requirements-dashboard-lock.txt` records the direct dashboard packages installed in the submission environment; it is not a complete transitive dependency lock.
+The existing `Hinata_Solar_Streamlit_V2/requirements.txt` remains unchanged. The `requirements-dashboard-lock.txt` file records the direct dashboard packages installed in the project environment.
 
-The dashboard supports planning and existing-owner journeys, 1/6/12 months of historical household consumption in kWh, Domestic General/ToU, SELCO/Solar ATAP, energy scenarios, investment screening, Model Evidence and CSV exports. Installation quotations and maintenance costs remain separate RM inputs.
+## Dashboard Features
 
-## Frozen prediction models
+- Residential solar planning and existing solar system assessment.
+- Household electricity consumption prediction using 1, 6 or 12 months of historical consumption data.
+- Solar energy generation prediction.
+- Domestic General and Time-of-Use (ToU) tariff assessment.
+- SELCO and Solar ATAP scenario analysis.
+- Energy scenario comparison and investment screening.
+- Installation quotation and maintenance cost inputs.
+- Model evidence and performance information.
+- CSV export functionality.
 
-- Solar: 75% Random Forest + 25% Extra Trees, selected by `outputs/final_model_bundle/solar_model_manifest.json`. Both solar model binaries are in `outputs/solar_et_tuning_v2/`.
-- Household: HistGradientBoosting for one input month, Extra Trees for six and twelve months; the six-month branch applies the existing 80% annual anchor. Three-month input is unsupported.
-- Five deployed `.joblib` files are tracked through LFS. Models must be downloaded, not replaced with older candidates or retrained just to launch the app.
+## Frozen Prediction Models
 
-## Data, research and reproducibility
+### Solar Energy Prediction
 
-Read `CURRENT_RESEARCH_WORKFLOW.md` and `NOTEBOOK_RENAME_MAP.csv` for the 27 ordered notebooks and historical name mapping. Data loading/preprocessing starts in notebooks 01â€“03. Existing notebook outputs, prepared datasets, QA results, research comparison metrics and figures are retained.
+- Ensemble model consisting of 75% Random Forest and 25% Extra Trees.
+- Model configuration: `outputs/final_model_bundle/solar_model_manifest.json`.
+- Trained model binaries: `outputs/solar_et_tuning_v2/`.
 
-For the research package set used on the submission machine:
+### Household Electricity Consumption Prediction
+
+- One-month input: HistGradientBoosting.
+- Six-month input: Extra Trees with an 80% annual anchor.
+- Twelve-month input: Extra Trees.
+- Three-month input is not supported.
+
+The five deployed `.joblib` model files are tracked through Git LFS. The trained models must be downloaded and do not require retraining to launch the dashboard.
+
+## Data, Research and Reproducibility
+
+The project includes 27 ordered research notebooks covering data preparation, model development, model comparison, hyperparameter tuning and validation.
+
+Refer to:
+
+- `CURRENT_RESEARCH_WORKFLOW.md`
+- `NOTEBOOK_RENAME_MAP.csv`
+
+Data loading and preprocessing begin in notebooks 01–03. Existing notebook outputs, prepared datasets, quality assurance results, research comparison metrics and figures are retained.
+
+To install the research dependencies:
 
 ```sh
 python -m pip install -r requirements-research.txt
 ```
 
-Notebook branches are not all mandatory prerequisites. This dependency list records the installed direct research packages; fresh-environment execution of every historical experiment is not guaranteed. Review notebook controls before running them: training/export cells can overwrite their intended research outputs. Do not rerun all notebooks against the frozen working project merely to start the dashboard.
+Not all notebook branches are mandatory prerequisites for running the dashboard. The dependency list records the installed direct research packages, and fresh-environment execution of every historical experiment is not guaranteed.
 
-Original Ausgrid CSV data and its attribution documents are under `Ausgrid_solar_home_data/`. The aligned historical solar and corrected household research datasets remain under their original `outputs/` paths. The public Ausgrid data contains customer identifiers and postcodes; retain the original source notice and dataset attribution.
+Review notebook controls before execution, as training and export cells may overwrite existing research outputs.
 
-Kuala Lumpur has a saved 2023 historical weather feature archive and provenance. Other supported cities may retrieve historical weather through Open-Meteo. The optional short-term forecast requires internet access and current API availability. Annual planning uses historical weather, not a forecast of a future year's weather.
+The original Ausgrid CSV data and source notices are located in `Ausgrid_solar_home_data/`. Prepared solar and household research datasets are retained under their respective `outputs/` directories.
+
+Kuala Lumpur has a saved 2023 historical weather feature archive. Other supported cities may retrieve historical weather through Open-Meteo. Optional short-term weather forecasts require internet access and API availability.
+
+Annual solar planning is based on historical weather conditions rather than forecasts of a future year's weather.
 
 ## Validation
+
+The project includes billing, backend and project-path tests.
 
 ```sh
 python -B -m unittest discover -s Hinata_Solar_Streamlit_V2/tests -p "test_*.py" -v
 ```
 
-The billing, backend and project-path tests are included. Model manifests, source-alignment checks and saved export verification files are under `outputs/final_model_bundle/`. Saved notebook results are historical evidence, not a claim that every notebook was rerun during submission packaging.
+Model manifests, source-alignment checks and saved export verification files are available in `outputs/final_model_bundle/`.
 
-## Submission selection
+Saved notebook results represent historical research evidence.
 
-`.gitignore` excludes generated Python/weather caches, per-household checkpoints, tuning caches, raw API response caches, processing databases, data staging chunks, review ZIPs and non-deployed model binaries. These files remain untouched in the original local project. Their associated research notebooks, prepared datasets, saved metrics, QA summaries and relevant figures are retained. Reproducing omitted experiment binaries or intermediate caches can require the corresponding research notebook and additional processing; the deployed models need no retraining.
+## Repository Scope
 
-## Interpretation and permissions
+Generated caches, temporary processing files, intermediate checkpoints and non-deployed model binaries are excluded through `.gitignore`.
 
-See `Hinata_Solar_Streamlit_V2/TARIFF_AND_ATAP_RULES.md` and the dashboard's Model Evidence page for assumptions, provisional tariff/export settlement details and limitations. Predictions and financial screening are estimates, not official TNB bills or guaranteed investment returns.
+Relevant research notebooks, prepared datasets, saved evaluation metrics, quality assurance summaries and figures are retained.
 
-This repository is private for academic submission. No blanket licence is granted over third-party datasets or artwork. Preserve existing attribution notices and confirm permissions before wider redistribution.
+The deployed prediction models do not require retraining to operate the dashboard.
 
-## Data and asset attribution
+## Interpretation and Limitations
 
-See [Third-party notices and data sources](THIRD_PARTY_NOTICES.md), [Artwork provenance](ASSET_PROVENANCE.md), and [Public-readiness evidence](PUBLIC_READINESS.md).
+Refer to `Hinata_Solar_Streamlit_V2/TARIFF_AND_ATAP_RULES.md` and the dashboard's Model Evidence page for modelling assumptions, tariff calculations, export settlement details and system limitations.
 
-- **Household data:** Ausgrid Solar home electricity data. The archive README reports [CC BY 3.0 Australia](https://creativecommons.org/licenses/by/3.0/au/); confirmation of the original grant and its file scope remains pending. Keep the original source notices.
-- **Weather data:** [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), including the documented ERA5 historical source from ECMWF/Copernicus C3S. Hosted free API access has separate non-commercial-use conditions.
-- **Simulated solar references:** [PVGIS, European Commission Joint Research Centre](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/general-information/usage-conditions-data-protection_en). Project-generated features, predictions and figures modify or derive from the documented input sources; they are not provider-endorsed measurements.
-- **Fonts:** Lora and Nunito Sans via Google Fonts; official SIL Open Font License notices are linked in the third-party notice.
-- **Artwork:** a general prior ChatGPT source statement is recorded; confirmation for each of the six painting files and any external/reference inputs is pending. No universal artwork permission is implied.
+Energy predictions and financial screening results are estimates and should not be interpreted as official TNB electricity bills or guaranteed investment returns.
 
-Tariff, Solar ATAP, holiday and literature references are separately identified in the source register. Factual calculations do not establish permission to reproduce a publisher's protected text, figures, branding or documents. No blanket code/model/data licence is selected by these credits.
+## Data Sources
 
-**Public-release status: pending evidence and owner approval.** The repository must remain private until the outstanding items in `PUBLIC_READINESS.md` are resolved and publication is explicitly approved. This documentation update does not change dashboard code, data, models, calculations or visual behaviour.
+- **Household Electricity Consumption:** [Ausgrid Solar Home Electricity Data](https://github.com/pierre-haessig/ausgrid-solar-data)
+- **Historical and Forecast Weather Data:** [Open-Meteo](https://open-meteo.com/)
+- **Solar Energy and Photovoltaic Data:** [PVGIS – European Commission Joint Research Centre](https://re.jrc.ec.europa.eu/pvg_tools/en/)
+
+Detailed data descriptions, research methodology and references are available in the Final Year Project (FYP) report.
+
+## Third-Party Notices
+
+Original data source notices and third-party licence and attribution information are retained in their respective repository files.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for further information. No blanket licence is granted over third-party materials.
