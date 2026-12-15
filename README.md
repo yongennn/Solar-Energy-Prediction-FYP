@@ -73,3 +73,17 @@ The billing, backend and project-path tests are included. Model manifests, sourc
 See `Hinata_Solar_Streamlit_V2/TARIFF_AND_ATAP_RULES.md` and the dashboard's Model Evidence page for assumptions, provisional tariff/export settlement details and limitations. Predictions and financial screening are estimates, not official TNB bills or guaranteed investment returns.
 
 This repository is private for academic submission. No blanket licence is granted over third-party datasets or artwork. Preserve existing attribution notices and confirm permissions before wider redistribution.
+
+## Data and asset attribution
+
+See [Third-party notices and data sources](THIRD_PARTY_NOTICES.md), [Artwork provenance](ASSET_PROVENANCE.md), and [Public-readiness evidence](PUBLIC_READINESS.md).
+
+- **Household data:** Ausgrid Solar home electricity data. The archive README reports [CC BY 3.0 Australia](https://creativecommons.org/licenses/by/3.0/au/); confirmation of the original grant and its file scope remains pending. Keep the original source notices.
+- **Weather data:** [Open-Meteo](https://open-meteo.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), including the documented ERA5 historical source from ECMWF/Copernicus C3S. Hosted free API access has separate non-commercial-use conditions.
+- **Simulated solar references:** [PVGIS, European Commission Joint Research Centre](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/general-information/usage-conditions-data-protection_en). Project-generated features, predictions and figures modify or derive from the documented input sources; they are not provider-endorsed measurements.
+- **Fonts:** Lora and Nunito Sans via Google Fonts; official SIL Open Font License notices are linked in the third-party notice.
+- **Artwork:** a general prior ChatGPT source statement is recorded; confirmation for each of the six painting files and any external/reference inputs is pending. No universal artwork permission is implied.
+
+Tariff, Solar ATAP, holiday and literature references are separately identified in the source register. Factual calculations do not establish permission to reproduce a publisher's protected text, figures, branding or documents. No blanket code/model/data licence is selected by these credits.
+
+**Public-release status: pending evidence and owner approval.** The repository must remain private until the outstanding items in `PUBLIC_READINESS.md` are resolved and publication is explicitly approved. This documentation update does not change dashboard code, data, models, calculations or visual behaviour.
