@@ -84,7 +84,7 @@ def rebuild_06b_population_profile(root: str | Path) -> pd.DataFrame:
         if not p.is_file():
             raise FileNotFoundError(f'Cannot rebuild archived 06B shape: missing {p}')
     ids = pd.read_csv(eligible, dtype={'customer_id':str}).customer_id.astype(str).str.strip().unique()
-    # Original 06B split is based on all customer IDs with any usable
+    # The original household split uses all customer IDs with usable
     # 2010-07..2013-06 hourly records (NOT simply the eligible CSV order).
     con = duckdb.connect()
     try:

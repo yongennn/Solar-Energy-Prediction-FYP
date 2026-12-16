@@ -59,13 +59,13 @@ ATAP_URL = 'https://www.seda.gov.my/reportal/atap/'
 ATAP_GUIDELINES_URL = 'https://www.seda.gov.my/reportal/wp-content/uploads/2025/12/GUIDELINES-FOR-SOLAR-ACCELERATED.pdf'
 
 st.set_page_config(page_title='Hinata Solar · Decision Support', page_icon='☀️', layout='wide', initial_sidebar_state='expanded')
-# All presentation styling is centralized in assets/dashboard.css.
+
 base_css = ROOT / 'assets' / 'dashboard.css'
 if base_css.is_file():
     st.markdown('<style>' + base_css.read_text(encoding='utf-8') + '</style>', unsafe_allow_html=True)
 else:
     st.warning('Presentation stylesheet unavailable: assets/dashboard.css')
-# Presentation lives in assets/dashboard.css; no competing inline stylesheet.
+
 SUN_LOGO = '<svg class="sun-logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="#f2c36a" stroke="#bd563c" stroke-width="3"/><path d="M32 4v10M32 50v10M4 32h10M50 32h10M12 12l7 7M45 45l7 7M52 12l-7 7M19 45l-7 7" fill="none" stroke="#bd563c" stroke-width="3" stroke-linecap="round"/></svg>'
 
 def painting_uri(name):
@@ -108,7 +108,7 @@ if 'nav' not in st.session_state or st.session_state.nav not in ['Welcome', *PAG
 for key, value in DEFAULTS.items():
     st.session_state.draft.setdefault(key, value)
 d = st.session_state.draft
-# Retired UI selector: monthly kWh uses the existing total-demand input contract.
+# Monthly kWh represents total household demand.
 d['consumption_basis'] = 'total'
 st.session_state.pop('_input_consumption_basis', None)
 for retired in ('method', 'parquet', 'preview', 'typical'):
@@ -172,7 +172,7 @@ def ratio_percent(numerator, denominator):
 
 
 def heading(kicker, title, description=''):
-    # Existing text and availability are unchanged; only the page composition differs.
+
     with st.container(key='page_intro'):
         if page == 'Model Evidence':
             st.markdown(f'<div class="eyebrow">{escape(kicker)}</div>', unsafe_allow_html=True)
@@ -322,7 +322,7 @@ def explanation_panel(narrative, *, heading='Understanding this graph'):
 
 
 def insight_cards(items, *, headings=None, footnote=None):
-    # Non-chart summaries also use connected paragraphs, never per-finding boxes.
+
     if items or footnote:
         explanation_panel(dict(paragraphs=[text for text, _ in items[:2]],
                                disclaimer=footnote or '', tone='neutral'), heading='Understanding these results')
@@ -477,7 +477,7 @@ def solar_atap_info(surplus_kwh):
 # Sidebar navigation is intentionally separate from the research backend.
 page = st.session_state.nav
 
-# Scoped visual identity only: no settings, callbacks, content or calculations change.
+
 visual_page_ids = {'Welcome': 'welcome', 'Configure': 'configure', 'Energy Results': 'energy',
                    'With / Without Solar': 'compare', 'Investment & Export': 'investment', 'Model Evidence': 'evidence'}
 st.markdown('<div class="update-page" data-page="'+visual_page_ids[page]+'" aria-hidden="true"></div>' +
@@ -985,7 +985,7 @@ elif page == 'Investment & Export':
             st.markdown(f'[TNB residential billing]({TNB_BILL_URL}) · [SEDA Solar ATAP]({ATAP_URL})')
         next_button('Understand the forecasting models →', 'Model Evidence')
 
-else:  # Model Evidence
+else:
     heading('05 / MODEL EVIDENCE', 'The research behind your results',
             'Final selected models, retrospective evaluation and important limits — visible without running a household assessment.')
     a,b=st.columns(2,gap='large')

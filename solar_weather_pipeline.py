@@ -195,7 +195,7 @@ def normalise_hourly(payload: dict, site_id: str, mode: str, start_date: str | N
         if len(df) != len(expected) or not df.time_local.equals(pd.Series(expected, name="time_local")):
             raise ValueError(f"Historical API times do not match complete local date range: expected {len(expected)}, received {len(df)}")
     elif mode == "forecast":
-        # An hourly value is the MEAN OVER THE PRECEDING HOUR, and 10C should
+        # Hourly values average the preceding hour; forecast output must
         # never include a period ending before the query time.
         now_local = pd.Timestamp(datetime.now(ZoneInfo(TIMEZONE))).tz_localize(None)
         next_hour_end = now_local.ceil("h")
